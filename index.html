@@ -7,6 +7,16 @@
     <title>Sushanth Sapare | AI Engineer | UI/UX Designer | Developer</title>
     <meta name="description"
         content="Portfolio of Sushanth Sapare — AI Engineer | UI/UX Designer | Developer.">
+    <script>
+        (function() {
+            var saved = localStorage.getItem('theme');
+            if (saved === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+            }
+        })();
+    </script>
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Bebas Neue' fill='white'>SS</text></svg>">
 
@@ -45,6 +55,11 @@
             <a href="#experience">Work Experience</a>
             <a href="#contact" class="btn-sm">Contact</a>
         </div>
+        <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode">
+            <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+        </button>
     </nav>
 
     <header id="about">
@@ -161,6 +176,14 @@
                 </div>
                 <a href="https://sound-voyage-app.vercel.app/" class="project-link"
                     aria-label="View Sound Voyage Project"><i data-lucide="external-link"></i></a>
+            </div>
+            <div class="project-card" data-aos="fade-up" data-aos-delay="50">
+                <div class="project-info">
+                    <h3>B.E.A.M.</h3>
+                    <p>An explainable AI framework that analyzes behavioral and emotional states through online textual behavior.</p>
+                </div>
+                <a href="https://github.com/sushaaanthh/beam" class="project-link"
+                    aria-label="View B.E.A.M. Project"><i data-lucide="external-link"></i></a>
             </div>
             <div class="project-card" data-aos="fade-up" data-aos-delay="100">
                 <div class="project-info">
