@@ -460,6 +460,19 @@ header h1 {
     line-height: 1; 
     margin-bottom: 0.5rem; 
 }
+.project-tag {
+    font-family: var(--font-heading);
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 0.3rem;
+    transition: color 0.4s ease;
+}
+.project-card:hover .project-tag {
+    color: var(--hover-text-dim);
+}
 .project-info p {
     color: var(--text-dim);
     font-size: 1rem;
@@ -483,6 +496,17 @@ header h1 {
     background: var(--bg); 
     color: var(--accent); 
     transform: rotate(45deg) scale(1.1); 
+    border-color: var(--accent);
+    box-shadow: 0 0 15px var(--accent);
+}
+.project-link-outline {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+.project-card:hover .project-link-outline {
+    background: var(--accent);
+    color: var(--bg);
     border-color: var(--accent);
     box-shadow: 0 0 15px var(--accent);
 }
