@@ -69,7 +69,12 @@
             themeToggle.addEventListener('click', () => {
                 const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
                 const nextTheme = isDark ? 'light' : 'dark';
+                document.documentElement.classList.add('theme-switching');
                 document.documentElement.setAttribute('data-theme', nextTheme);
+                void document.documentElement.offsetHeight;
+                requestAnimationFrame(() => {
+                    document.documentElement.classList.remove('theme-switching');
+                });
                 try {
                     localStorage.setItem('theme', nextTheme);
                 } catch (e) {
@@ -152,7 +157,7 @@
     function revealVisibleElements() {
         const pending = document.querySelectorAll('.editorial-reveal:not(.is-visible)');
         if (!pending.length) return;
-        const thresholdY = window.innerHeight * 0.96;
+        const thresholdY = window.innerHeight + 140;
         pending.forEach((el) => {
             const rect = el.getBoundingClientRect();
             if (rect.top <= thresholdY) {
@@ -184,8 +189,8 @@
                 });
             },
             {
-                threshold: 0.02,
-                rootMargin: '0px 0px -20px 0px'
+                threshold: 0.01,
+                rootMargin: '80px 0px 80px 0px'
             }
         );
 
@@ -196,7 +201,11 @@
         });
         window.addEventListener('hashchange', () => setTimeout(revealVisibleElements, 50));
         window.addEventListener('load', revealVisibleElements);
+        window.addEventListener('pageshow', revealVisibleElements);
+        window.addEventListener('touchmove', revealVisibleElements, { passive: true });
+        window.addEventListener('resize', revealVisibleElements, { passive: true });
         setTimeout(revealVisibleElements, 200);
+        setTimeout(revealVisibleElements, 1200);
     }
 
     // ----------------------------------------------------------------------
@@ -401,25 +410,21 @@
 
         if (prefersReducedMotion) return;
 
-        // Context-aware cursor states via delegation
+        // Dual circular cursor states via delegation (dot + circular ring only)
         const hoverSelector = 'a, button, .skill-list li, .theme-toggle, .mobile-menu-toggle';
-        const projectSelector = '[data-cursor="project"]';
-        const imageSelector = '.nav-brand';
+        const subtleExpandSelector = '.nav-avatar-frame, .project-card';
 
         function updateCursorContext(target) {
             if (!cursorInner || !cursorOuter) return;
-            cursorOuter.classList.remove('is-hover', 'is-project', 'is-image');
-            cursorInner.classList.remove('is-hover', 'is-project', 'is-image');
+            cursorOuter.classList.remove('is-hover', 'is-image');
+            cursorInner.classList.remove('is-hover', 'is-image');
 
             if (!target || !target.closest) return;
 
             if (target.closest(hoverSelector)) {
                 cursorOuter.classList.add('is-hover');
                 cursorInner.classList.add('is-hover');
-            } else if (target.closest(projectSelector)) {
-                cursorOuter.classList.add('is-project');
-                cursorInner.classList.add('is-project');
-            } else if (target.closest(imageSelector)) {
+            } else if (target.closest(subtleExpandSelector)) {
                 cursorOuter.classList.add('is-image');
                 cursorInner.classList.add('is-image');
             }

@@ -13,7 +13,6 @@
             } catch (e) {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
-            document.documentElement.classList.add('js-enabled');
         })();
     </script>
     <link rel="icon"
@@ -28,7 +27,7 @@
             href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Zilla+Slab:wght@400;700&display=swap"
             rel="stylesheet">
     </noscript>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261220">
 </head>
 
 <body>
@@ -37,9 +36,7 @@
     <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <div class="cursor-inner" id="cursorInner" aria-hidden="true"></div>
-    <div class="cursor-outer" id="cursorOuter" aria-hidden="true">
-        <span class="cursor-label" id="cursorLabel">View</span>
-    </div>
+    <div class="cursor-outer" id="cursorOuter" aria-hidden="true"></div>
 
     <header class="site-nav-wrap" id="siteNav">
         <nav class="site-nav" aria-label="Primary Navigation">
@@ -94,15 +91,6 @@
             <div class="hero-container">
                 <div class="hero-pre-header hero-stagger" style="--stagger: 0;">
                     <span class="hello-text">ERROR</span>
-                    <div class="separator-container" aria-hidden="true">
-                        <span class="line left-line"></span>
-                        <span class="star-icon">
-                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 2L14.2 9.8L22 12L14.2 14.2L12 22L9.8 14.2L2 12L9.8 9.8L12 2Z" />
-                            </svg>
-                        </span>
-                        <span class="line right-line"></span>
-                    </div>
                 </div>
 
                 <h1 class="error-title title-line-mask">
@@ -126,7 +114,7 @@
         </section>
     </main>
 
-    <script src="script.js" defer></script>
+    <script src="script.js?v=20261220" defer></script>
 </body>
 
 </html>

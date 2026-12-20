@@ -30,7 +30,7 @@
             rel="stylesheet">
     </noscript>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=20261220">
 </head>
 
 <body>
@@ -42,9 +42,7 @@
     <!-- Scroll Progress & Custom Cursor -->
     <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
     <div class="cursor-inner" id="cursorInner" aria-hidden="true"></div>
-    <div class="cursor-outer" id="cursorOuter" aria-hidden="true">
-        <span class="cursor-label" id="cursorLabel">View</span>
-    </div>
+    <div class="cursor-outer" id="cursorOuter" aria-hidden="true"></div>
 
     <!-- Floating Navigation -->
     <header class="site-nav-wrap" id="siteNav">
@@ -107,6 +105,11 @@
         <section id="about" class="hero">
             <div class="hero-bg-circles" id="heroCircles" aria-hidden="true">
                 <svg viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg">
+                    <g class="circle-frame-axes">
+                        <rect x="45" y="45" width="810" height="810" class="frame-rect" />
+                        <line x1="45" y1="450" x2="855" y2="450" class="frame-axis" />
+                        <line x1="450" y1="45" x2="450" y2="855" class="frame-axis" />
+                    </g>
                     <g class="circle-layer circle-layer--slow" data-depth="0.03">
                         <circle cx="450" cy="450" r="110" class="ring ring-solid" />
                     </g>
@@ -120,7 +123,7 @@
                         <circle cx="450" cy="450" r="370" class="ring ring-dashed-2" />
                     </g>
                     <g class="circle-layer circle-layer--slow" data-depth="0.11">
-                        <circle cx="450" cy="450" r="435" class="ring ring-dashed-3" />
+                        <circle cx="450" cy="450" r="405" class="ring ring-dashed-3" />
                     </g>
                 </svg>
             </div>
@@ -128,16 +131,6 @@
             <div class="hero-container">
                 <div class="hero-pre-header hero-stagger" style="--stagger: 0;">
                     <span class="hello-text">HELLO, I'M</span>
-                    <div class="separator-container" aria-hidden="true">
-                        <span class="line left-line"></span>
-                        <span class="star-icon">
-                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                <path
-                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                            </svg>
-                        </span>
-                        <span class="line right-line"></span>
-                    </div>
                 </div>
 
                 <div class="hero-headline-wrap">
@@ -282,16 +275,18 @@
 
             <div class="project-showcase">
                 <!-- FEATURED: SOUND VOYAGE -->
-                <article class="project-card project-card--featured editorial-reveal" data-reveal="clip" data-cursor="project">
+                <article class="project-card project-card--featured editorial-reveal" data-reveal="clip">
                     <div class="project-visual project-visual--sound" aria-hidden="true">
                         <div class="visual-frame">
                             <svg class="sound-svg" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg">
                                 <g class="svg-grid-lines">
-                                    <line x1="40" y1="70" x2="600" y2="70" />
+                                    <rect x="40" y="40" width="560" height="240" class="svg-frame-rect" />
+                                    <line x1="40" y1="100" x2="600" y2="100" />
                                     <line x1="40" y1="160" x2="600" y2="160" class="axis-center" />
-                                    <line x1="40" y1="250" x2="600" y2="250" />
-                                    <line x1="200" y1="30" x2="200" y2="290" />
-                                    <line x1="440" y1="30" x2="440" y2="290" />
+                                    <line x1="40" y1="220" x2="600" y2="220" />
+                                    <line x1="180" y1="40" x2="180" y2="280" />
+                                    <line x1="320" y1="40" x2="320" y2="280" />
+                                    <line x1="460" y1="40" x2="460" y2="280" />
                                 </g>
                                 <circle cx="320" cy="160" r="94" class="sound-ring sound-ring-1" />
                                 <circle cx="320" cy="160" r="58" class="sound-ring sound-ring-2" />
@@ -337,20 +332,23 @@
                 <div class="project-row-asymmetric">
                     <!-- POKEMON EXPLORER (CREATIVE / UI/UX) -->
                     <article class="project-card project-card--editorial-tall project-card--creative editorial-reveal"
-                        data-reveal="up" data-cursor="project" data-creative="true" style="--reveal-delay: 60ms;">
+                        data-reveal="up" data-creative="true" style="--reveal-delay: 60ms;">
                         <div class="project-visual project-visual--pokedex" aria-hidden="true">
                             <div class="visual-frame">
                                 <svg class="pokedex-svg" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="30" y="26" width="360" height="208" class="svg-frame-rect" />
+                                    <line x1="30" y1="130" x2="184" y2="130" class="dex-split" />
+                                    <line x1="236" y1="130" x2="390" y2="130" class="dex-split" />
+                                    <line x1="210" y1="26" x2="210" y2="48" class="dex-axis-tick" />
+                                    <line x1="210" y1="212" x2="210" y2="234" class="dex-axis-tick" />
                                     <circle cx="210" cy="130" r="82" class="dex-outer" />
                                     <circle cx="210" cy="130" r="56" class="dex-dashed" />
-                                    <line x1="128" y1="130" x2="184" y2="130" class="dex-split" />
-                                    <line x1="236" y1="130" x2="292" y2="130" class="dex-split" />
                                     <circle cx="210" cy="130" r="24" class="dex-core" />
                                     <circle cx="210" cy="130" r="10" class="dex-center" />
-                                    <path d="M 32 48 L 32 32 L 48 32" class="dex-bracket" />
-                                    <path d="M 372 32 L 388 32 L 388 48" class="dex-bracket" />
-                                    <path d="M 32 212 L 32 228 L 48 228" class="dex-bracket" />
-                                    <path d="M 372 228 L 388 228 L 388 212" class="dex-bracket" />
+                                    <path d="M 30 44 L 30 26 L 48 26" class="dex-bracket" />
+                                    <path d="M 372 26 L 390 26 L 390 44" class="dex-bracket" />
+                                    <path d="M 30 216 L 30 234 L 48 234" class="dex-bracket" />
+                                    <path d="M 372 234 L 390 234 L 390 216" class="dex-bracket" />
                                     <polygon points="210,70 262,104 248,172 172,172 158,104" class="dex-polygon" />
                                 </svg>
                             </div>
@@ -374,10 +372,13 @@
 
                     <!-- B.E.A.M. (ENGINEERING) -->
                     <article class="project-card project-card--editorial-compact editorial-reveal"
-                        data-reveal="fade" data-cursor="project" style="--reveal-delay: 140ms;">
+                        data-reveal="fade" style="--reveal-delay: 140ms;">
                         <div class="project-visual project-visual--beam" aria-hidden="true">
                             <div class="visual-frame">
                                 <div class="beam-matrix">
+                                    <div class="beam-grid-cols" aria-hidden="true">
+                                        <span></span><span></span><span></span>
+                                    </div>
                                     <div class="beam-row">
                                         <span class="beam-bar-track"><span class="beam-bar" style="--w: 84%"></span></span>
                                     </div>
@@ -414,7 +415,7 @@
 
                 <!-- REZOOM AI (WIDE OFFSET SPLIT) -->
                 <article class="project-card project-card--wide editorial-reveal" data-reveal="slide"
-                    data-cursor="project" style="--reveal-delay: 80ms;">
+                    style="--reveal-delay: 80ms;">
                     <div class="project-info">
                         <h3>ReZoom AI</h3>
                         <p>An AI-powered ATS matcher with smart prioritization and beautiful LaTeX resumes perfectly
@@ -514,7 +515,7 @@
                     </p>
                 </div>
 
-                <div class="contact-buttons editorial-reveal" data-reveal="fade" style="--reveal-delay: 100ms;">
+                <div class="contact-buttons">
                     <a href="mailto:sushanthsapare@gmail.com" class="btn-large magnetic">
                         <span class="btn-large-left">
                             <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
@@ -589,7 +590,7 @@
         </button>
     </footer>
 
-    <script src="script.js" defer></script>
+    <script src="script.js?v=20261220" defer></script>
 </body>
 
 </html>
