@@ -8,287 +8,587 @@
     <meta name="description"
         content="Portfolio of Sushanth Sapare — AI Engineer | UI/UX Designer | Developer.">
     <script>
-        (function() {
-            var saved = localStorage.getItem('theme');
-            if (saved === 'light') {
-                document.documentElement.setAttribute('data-theme', 'light');
-            } else {
+        (function () {
+            try {
+                var saved = localStorage.getItem('theme');
+                document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
+            } catch (e) {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
         })();
     </script>
     <link rel="icon"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90' font-family='Bebas Neue' fill='white'>SS</text></svg>">
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23080808'/><text x='50' y='74' text-anchor='middle' font-size='64' font-family='Bebas Neue, sans-serif' fill='%23F5F5F5'>SS</text></svg>">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;700&family=Bebas+Neue&display=swap"
-        rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <link rel="preload"
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Zilla+Slab:ital,wght@0,400;0,700;1,400&display=swap"
+        as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript>
-        <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;700&family=Bebas+Neue&display=swap"
+        <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600&family=Zilla+Slab:ital,wght@0,400;0,700;1,400&display=swap"
             rel="stylesheet">
     </noscript>
 
-    <link rel="preload" href="https://unpkg.com/aos@next/dist/aos.css" as="style"
-        onload="this.onload=null;this.rel='stylesheet'">
-    <noscript>
-        <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css">
-    </noscript>
-
-    <script src="https://unpkg.com/lucide@latest" defer></script>
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div class="scroll-progress" id="scrollProgress"></div>
-    <div class="cursor-inner" id="cursorInner"></div>
-    <div class="cursor-outer" id="cursorOuter"></div>
+    <!-- Subtle Atmosphere Layers -->
+    <div class="atmosphere-grid" aria-hidden="true"></div>
+    <div class="atmosphere-grain" aria-hidden="true"></div>
+    <div class="cursor-spotlight" id="cursorSpotlight" aria-hidden="true"></div>
 
-    <nav>
-        <div class="nav-brand" onclick="scrollToTop()">
-            <img src="profile.png" alt="Sushanth" class="nav-avatar" width="45" height="45" fetchpriority="high"
-                decoding="async">
-        </div>
-        <div class="nav-links">
-            <a href="#arsenal">Technical Arsenal</a>
-            <a href="#projects">Projects</a>
-            <a href="#experience">Work Experience</a>
-            <a href="#contact" class="btn-sm">Contact</a>
-        </div>
-        <button class="theme-toggle" id="themeToggle" aria-label="Switch to light mode">
-            <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-            </svg>
-        </button>
-    </nav>
+    <!-- Scroll Progress & Custom Cursor -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="cursor-inner" id="cursorInner" aria-hidden="true"></div>
+    <div class="cursor-outer" id="cursorOuter" aria-hidden="true">
+        <span class="cursor-label" id="cursorLabel">View</span>
+    </div>
 
-    <header id="about">
-        <!-- SVG Concentric Circles Background -->
-        <div class="hero-bg-circles" aria-hidden="true">
-            <svg viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="400" cy="400" r="100" class="ring ring-solid" />
-                <circle cx="400" cy="400" r="180" class="ring ring-dashed-1" />
-                <circle cx="400" cy="400" r="260" class="ring ring-solid-2" />
-                <circle cx="400" cy="400" r="340" class="ring ring-dashed-2" />
-                <circle cx="400" cy="400" r="420" class="ring ring-dashed-3" />
-            </svg>
-        </div>
+    <!-- Floating Navigation -->
+    <header class="site-nav-wrap" id="siteNav">
+        <nav class="site-nav" aria-label="Primary Navigation">
+            <a href="#about" class="nav-brand" aria-label="Sushanth Sapare — Back to top">
+                <span class="nav-avatar-frame">
+                    <img src="profile.png" alt="Sushanth" class="nav-avatar" width="38" height="38"
+                        fetchpriority="high" decoding="async">
+                </span>
+                <span class="nav-brand-name">Sushanth Sapare</span>
+            </a>
 
-        <div class="hero-content">
-            <div class="hero-pre-header" data-aos="fade-up">
-                <span class="hello-text">HELLO, I'M</span>
-                <div class="separator-container">
-                    <span class="line left-line"></span>
-                    <span class="star-icon">
-                        <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-                        </svg>
-                    </span>
-                    <span class="line right-line"></span>
+            <div class="nav-right">
+                <div class="nav-links" id="navLinks">
+                    <a href="#arsenal" class="nav-link" data-section="arsenal">Technical Arsenal</a>
+                    <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+                    <a href="#experience" class="nav-link" data-section="experience">Work Experience</a>
+                    <a href="#contact" class="nav-cta magnetic" data-section="contact">
+                        <span>Connect</span>
+                        <span class="nav-cta-arrow" aria-hidden="true">↗</span>
+                    </a>
                 </div>
+
+                <button class="theme-toggle magnetic" id="themeToggle" type="button"
+                    aria-label="Switch to light mode">
+                    <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                        stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                    </svg>
+                </button>
+
+                <button class="mobile-menu-toggle" id="mobileMenuToggle" type="button" aria-expanded="false"
+                    aria-controls="mobileDrawer" aria-label="Open navigation menu">
+                    <span class="menu-toggle-label">Menu</span>
+                    <span class="menu-toggle-lines" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
             </div>
-            <h1 data-aos="fade-up" data-aos-delay="100">SUSHANTH SAPARE</h1>
-            <p class="subtitle" data-aos="fade-up" data-aos-delay="200"><strong>AI Engineer | UI/UX Designer | Developer</strong>
-            </p>
+        </nav>
+
+        <!-- Compact Mobile Navigation Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+            <div class="mobile-drawer-inner">
+                <nav class="mobile-drawer-links" aria-label="Mobile Navigation">
+                    <a href="#about" class="mobile-nav-link">About</a>
+                    <a href="#arsenal" class="mobile-nav-link">Technical Arsenal</a>
+                    <a href="#projects" class="mobile-nav-link">Projects</a>
+                    <a href="#experience" class="mobile-nav-link">Work Experience</a>
+                    <a href="#contact" class="mobile-nav-link mobile-nav-link--cta">Connect</a>
+                </nav>
+            </div>
         </div>
     </header>
 
-    <section id="arsenal" class="section">
-        <div class="section-header" data-aos="fade-right">
-            <h2 class="section-title">TECHNICAL ARSENAL</h2>
-        </div>
-        <div class="skill-grid">
-            <div class="skill-category" data-aos="zoom-in">
-                <h3><i data-lucide="code-2"></i> Programming</h3>
-                <ul>
-                    <li>Python</li>
-                    <li>Java</li>
-                    <li>C</li>
-                    <li>C++</li>
-                    <li>JavaScript (ES6+)</li>
-                </ul>
-            </div>
-            <div class="skill-category" data-aos="zoom-in" data-aos-delay="100">
-                <h3><i data-lucide="layout"></i> Web Development</h3>
-                <ul>
-                    <li>HTML5</li>
-                    <li>CSS3</li>
-                    <li>React.js</li>
-                    <li>Node.js</li>
-                    <li>Express.js</li>
-                    <li>Flask</li>
-                </ul>
-            </div>
-            <div class="skill-category" data-aos="zoom-in" data-aos-delay="200">
-                <h3><i data-lucide="database"></i> Databases</h3>
-                <ul>
-                    <li>SQL</li>
-                    <li>PostgreSQL</li>
-                    <li>MongoDB</li>
-                    <li>Firebase</li>
-                    <li>Supabase</li>
-                </ul>
-            </div>
-            <div class="skill-category" data-aos="zoom-in" data-aos-delay="300">
-                <h3><i data-lucide="bar-chart-3"></i> Data & Analytics</h3>
-                <ul>
-                    <li>Power BI</li>
-                    <li>Tableau</li>
-                    <li>MS Excel</li>
-                    <li>Pandas</li>
-                    <li>NumPy</li>
-                    <li>Scikit-Learn</li>
-                </ul>
-            </div>
-            <div class="skill-category" data-aos="zoom-in" data-aos-delay="400">
-                <h3><i data-lucide="wrench"></i> Tools & Platforms</h3>
-                <ul>
-                    <li>Git</li>
-                    <li>GitHub</li>
-                    <li>Docker</li>
-                    <li>VS Code</li>
-                    <li>Vercel</li>
-                    <li>Render</li>
-                    <li>Netlify</li>
-                </ul>
-            </div>
-            <div class="skill-category" data-aos="zoom-in" data-aos-delay="500">
-                <h3><i data-lucide="palette"></i> Design</h3>
-                <ul>
-                    <li>Figma</li>
-                    <li>Framer</li>
-                    <li>Adobe Photoshop</li>
-                    <li>Adobe Illustrator</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <section id="projects" class="section">
-        <div class="section-header" data-aos="fade-right">
-            <h2 class="section-title">PROJECTS</h2>
-        </div>
-        <div class="project-container">
-            <div class="project-card" data-aos="fade-up">
-                <div class="project-info">
-                    <h3>Sound Voyage</h3>
-                    <p>A clinical vocal assessment app created for Samvidh Psych Services.</p>
-                </div>
-                <a href="https://sound-voyage-app.vercel.app/" class="project-link"
-                    aria-label="View Sound Voyage Project"><i data-lucide="external-link"></i></a>
-            </div>
-            <div class="project-card" data-aos="fade-up" data-aos-delay="50">
-                <div class="project-info">
-                    <span class="project-tag">UI/UX centric</span>
-                    <h3>Pokemon Explorer</h3>
-                    <p>A PokeDex web application focused on immersive styling, modern visual design, and interactive frontend aesthetics, developed for an assignment given by Pipeline AI</p>
-                </div>
-                <a href="https://pokemon-explorer-ss.vercel.app/" class="project-link project-link-outline" target="_blank" rel="noopener noreferrer" aria-label="View Pokemon Explorer Project"><i data-lucide="external-link"></i></a>
-            </div>
-            <div class="project-card" data-aos="fade-up" data-aos-delay="100">
-                <div class="project-info">
-                    <h3>B.E.A.M.</h3>
-                    <p>An explainable AI framework that analyzes behavioral and emotional states through online textual behavior.</p>
-                </div>
-                <a href="https://github.com/sushaaanthh/beam" class="project-link"
-                    aria-label="View B.E.A.M. Project"><i data-lucide="external-link"></i></a>
-            </div>
-            <div class="project-card" data-aos="fade-up" data-aos-delay="150">
-                <div class="project-info">
-                    <h3>ReZoom AI</h3>
-                    <p>An AI-powered ATS matcher with smart prioritization and beautiful LaTeX resumes perfectly
-                        tailored for the job role.</p>
-                </div>
-                <a href="https://re-zoom-ai.vercel.app/" class="project-link" aria-label="View ReZoom AI Project"><i
-                        data-lucide="external-link"></i></a>
-            </div>
-        </div>
-    </section>
-
-    <section id="experience" class="section">
-        <div class="section-header" data-aos="fade-right">
-            <h2 class="section-title">WORK EXPERIENCE</h2>
-        </div>
-        <div class="exp-timeline">
-            <div class="exp-item" data-aos="fade-up">
-                <div class="exp-date">MAR 2026 — JUNE 2026</div>
-                <div class="exp-content">
-                    <h3>Web Development Intern</h3>
-                    <h4 class="company">Zaalima Development Pvt Ltd</h4>
-                    <p>Contributed to frontend and full-stack web development projects by building responsive user
-                        interfaces, debugging application issues, and optimizing performance across devices in a
-                        collaborative agile environment.</p>
-                </div>
-            </div>
-            <div class="exp-item" data-aos="fade-up" data-aos-delay="100">
-                <div class="exp-date">OCT 2023 — SEP 2025</div>
-                <div class="exp-content">
-                    <h3>Graphic Design & Video Editing Intern</h3>
-                    <h4 class="company">Ticket Factory</h4>
-                    <p>Collaborated with cross-functional teams to deliver digital campaign assets, manage iterative
-                        revisions, and ensure timely execution of client-facing promotional deliverables.</p>
-                </div>
-            </div>
-            <div class="exp-item" data-aos="fade-up" data-aos-delay="200">
-                <div class="exp-date">SEP 2023 — MAR 2024</div>
-                <div class="exp-content">
-                    <h3>Design Intern</h3>
-                    <h4 class="company">Inovact Social</h4>
-                    <p>Designed promotional creatives and marketing visuals aligned with campaign objectives for digital
-                        and app-based outreach initiatives.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="contact" class="section">
-        <div class="section-header" data-aos="fade-right">
-            <h2 class="section-title">CONNECT</h2>
-        </div>
-        <div class="contact-buttons">
-            <a href="mailto:sushanthsapare@gmail.com" class="btn-large">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-mail">
-                    <rect width="20" height="16" x="2" y="4" rx="2" />
-                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+    <main id="mainContent">
+        <!-- HERO -->
+        <section id="about" class="hero">
+            <div class="hero-bg-circles" id="heroCircles" aria-hidden="true">
+                <svg viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg">
+                    <g class="circle-layer circle-layer--slow" data-depth="0.03">
+                        <circle cx="450" cy="450" r="110" class="ring ring-solid" />
+                    </g>
+                    <g class="circle-layer circle-layer--rev" data-depth="0.05">
+                        <circle cx="450" cy="450" r="195" class="ring ring-dashed-1" />
+                    </g>
+                    <g class="circle-layer circle-layer--slow" data-depth="0.07">
+                        <circle cx="450" cy="450" r="285" class="ring ring-solid-2" />
+                    </g>
+                    <g class="circle-layer circle-layer--rev" data-depth="0.09">
+                        <circle cx="450" cy="450" r="370" class="ring ring-dashed-2" />
+                    </g>
+                    <g class="circle-layer circle-layer--slow" data-depth="0.11">
+                        <circle cx="450" cy="450" r="435" class="ring ring-dashed-3" />
+                    </g>
                 </svg>
-                Email
-            </a>
-            <a href="https://www.linkedin.com/in/sushanth-sapare-b6806b298/" class="btn-large">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-linkedin">
-                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                    <rect width="4" height="12" x="2" y="9" />
-                    <circle cx="4" cy="4" r="2" />
-                </svg>
-                LinkedIn
-            </a>
-            <a href="https://github.com/Sushaaanthh" class="btn-large">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                    class="lucide lucide-github">
-                    <path
-                        d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
-                    <path d="M9 18c-4.51 2-5-2-7-2" />
-                </svg>
-                GitHub
-            </a>
-            <a href="https://drive.google.com/drive/folders/1_Q6dZFscansGqgw3j662m-KIPEq824l9?usp=sharing"
-                target="_blank" rel="noopener noreferrer" class="btn-large">
-                <i data-lucide="file-text"></i>
-                View Resume
-            </a>
-        </div>
-    </section>
+            </div>
 
-    <footer>
-        <p>© 2026 Sushanth Sapare</p>
-        <span class="footer-back-to-top" onclick="scrollToTop()">BACK TO TOP ↑</span>
+            <div class="hero-container">
+                <div class="hero-pre-header hero-stagger" style="--stagger: 0;">
+                    <span class="hello-text">HELLO, I'M</span>
+                    <div class="separator-container" aria-hidden="true">
+                        <span class="line left-line"></span>
+                        <span class="star-icon">
+                            <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                            </svg>
+                        </span>
+                        <span class="line right-line"></span>
+                    </div>
+                </div>
+
+                <div class="hero-headline-wrap">
+                    <h1 class="hero-title" aria-label="Sushanth Sapare">
+                        <span class="title-line-mask">
+                            <span class="title-line hero-line-1">SUSHANTH</span>
+                        </span>
+                        <span class="title-line-mask title-line-mask--offset">
+                            <span class="title-line hero-line-2">SAPARE</span>
+                        </span>
+                    </h1>
+                </div>
+
+                <div class="hero-footer-row hero-stagger" style="--stagger: 3;">
+                    <p class="subtitle">
+                        <strong>AI Engineer | <span class="creative-word" data-creative="true">UI/UX Designer</span> | Developer</strong>
+                    </p>
+
+                    <a href="#arsenal" class="hero-scroll-indicator magnetic" aria-label="Scroll to Technical Arsenal">
+                        <span class="scroll-label">Scroll</span>
+                        <span class="scroll-line" aria-hidden="true">
+                            <span class="scroll-line-dot"></span>
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- TECHNICAL ARSENAL -->
+        <section id="arsenal" class="section section--arsenal">
+            <div class="section-header editorial-reveal" data-reveal="fade">
+                <h2 class="section-title">Technical Arsenal</h2>
+            </div>
+
+            <div class="skill-grid">
+                <article class="skill-category skill-card--wide editorial-reveal" data-reveal="up" style="--reveal-delay: 0ms;">
+                    <div class="skill-card-head">
+                        <h3>Programming</h3>
+                        <span class="skill-icon-wrap" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code-2"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                        </span>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Python</li>
+                        <li>Java</li>
+                        <li>C</li>
+                        <li>C++</li>
+                        <li>JavaScript (ES6+)</li>
+                    </ul>
+                </article>
+
+                <article class="skill-category skill-card--compact editorial-reveal" data-reveal="fade" style="--reveal-delay: 70ms;">
+                    <div class="skill-card-head">
+                        <h3>Web Development</h3>
+                        <span class="skill-icon-wrap" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-layout"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg>
+                        </span>
+                    </div>
+                    <ul class="skill-list">
+                        <li>HTML5</li>
+                        <li>CSS3</li>
+                        <li>React.js</li>
+                        <li>Node.js</li>
+                        <li>Express.js</li>
+                        <li>Flask</li>
+                    </ul>
+                </article>
+
+                <article class="skill-category skill-card--open editorial-reveal" data-reveal="up" style="--reveal-delay: 120ms;">
+                    <div class="skill-card-head">
+                        <h3>Databases</h3>
+                        <span class="skill-icon-wrap" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-database"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></svg>
+                        </span>
+                    </div>
+                    <ul class="skill-list">
+                        <li>SQL</li>
+                        <li>PostgreSQL</li>
+                        <li>MongoDB</li>
+                        <li>Firebase</li>
+                        <li>Supabase</li>
+                    </ul>
+                </article>
+
+                <article class="skill-category skill-card--offset editorial-reveal" data-reveal="fade" style="--reveal-delay: 170ms;">
+                    <div class="skill-card-head">
+                        <h3>Data &amp; Analytics</h3>
+                        <span class="skill-icon-wrap" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart-3"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                        </span>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Power BI</li>
+                        <li>Tableau</li>
+                        <li>MS Excel</li>
+                        <li>Pandas</li>
+                        <li>NumPy</li>
+                        <li>Scikit-Learn</li>
+                    </ul>
+                </article>
+
+                <article class="skill-category skill-card--wide editorial-reveal" data-reveal="up" style="--reveal-delay: 220ms;">
+                    <div class="skill-card-head">
+                        <h3>Tools &amp; Platforms</h3>
+                        <span class="skill-icon-wrap" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-wrench"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                        </span>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Git</li>
+                        <li>GitHub</li>
+                        <li>Docker</li>
+                        <li>VS Code</li>
+                        <li>Vercel</li>
+                        <li>Render</li>
+                        <li>Netlify</li>
+                    </ul>
+                </article>
+
+                <article class="skill-category skill-card--creative editorial-reveal" data-reveal="fade" data-creative="true" style="--reveal-delay: 270ms;">
+                    <div class="skill-card-head">
+                        <h3>Design</h3>
+                        <span class="skill-icon-wrap" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-palette"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                        </span>
+                    </div>
+                    <ul class="skill-list">
+                        <li data-creative="true">Figma</li>
+                        <li data-creative="true">Framer</li>
+                        <li data-creative="true">Adobe Photoshop</li>
+                        <li data-creative="true">Adobe Illustrator</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects" class="section section--projects">
+            <div class="section-header editorial-reveal" data-reveal="fade">
+                <h2 class="section-title">Projects</h2>
+            </div>
+
+            <div class="project-showcase">
+                <!-- FEATURED: SOUND VOYAGE -->
+                <article class="project-card project-card--featured editorial-reveal" data-reveal="clip" data-cursor="project">
+                    <div class="project-visual project-visual--sound" aria-hidden="true">
+                        <div class="visual-frame">
+                            <svg class="sound-svg" viewBox="0 0 640 320" xmlns="http://www.w3.org/2000/svg">
+                                <g class="svg-grid-lines">
+                                    <line x1="40" y1="70" x2="600" y2="70" />
+                                    <line x1="40" y1="160" x2="600" y2="160" class="axis-center" />
+                                    <line x1="40" y1="250" x2="600" y2="250" />
+                                    <line x1="200" y1="30" x2="200" y2="290" />
+                                    <line x1="440" y1="30" x2="440" y2="290" />
+                                </g>
+                                <circle cx="320" cy="160" r="94" class="sound-ring sound-ring-1" />
+                                <circle cx="320" cy="160" r="58" class="sound-ring sound-ring-2" />
+                                <path class="wave-path wave-secondary"
+                                    d="M 40 160 C 95 160, 115 95, 160 95 C 205 95, 225 225, 270 225 C 315 225, 335 72, 380 72 C 425 72, 445 248, 490 248 C 535 248, 555 130, 600 160" />
+                                <path class="wave-path wave-primary"
+                                    d="M 40 160 C 80 160, 100 122, 140 122 C 180 122, 200 200, 240 200 C 280 200, 295 82, 335 82 C 375 82, 395 236, 435 236 C 475 236, 505 112, 545 112 C 575 112, 585 160, 600 160" />
+                                <g class="sound-bars">
+                                    <rect x="112" y="136" width="3" height="48" />
+                                    <rect x="136" y="114" width="3" height="92" />
+                                    <rect x="160" y="128" width="3" height="64" />
+                                    <rect x="184" y="102" width="3" height="116" />
+                                    <rect x="208" y="124" width="3" height="72" />
+                                    <rect x="232" y="142" width="3" height="36" />
+                                    <rect x="280" y="116" width="3" height="88" />
+                                    <rect x="304" y="88" width="3" height="144" />
+                                    <rect x="328" y="96" width="3" height="128" />
+                                    <rect x="352" y="118" width="3" height="84" />
+                                    <rect x="400" y="104" width="3" height="112" />
+                                    <rect x="424" y="126" width="3" height="68" />
+                                    <rect x="448" y="112" width="3" height="96" />
+                                    <rect x="472" y="134" width="3" height="52" />
+                                    <rect x="496" y="144" width="3" height="32" />
+                                </g>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <div class="project-info">
+                        <h3>Sound Voyage</h3>
+                        <p>A clinical vocal assessment app created for Samvidh Psych Services.</p>
+                        <div class="project-actions">
+                            <a href="https://sound-voyage-app.vercel.app/" class="project-link magnetic"
+                                target="_blank" rel="noopener noreferrer" aria-label="View Sound Voyage Project">
+                                <span>Sound Voyage</span>
+                                <span class="project-link-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ASYMMETRIC MIDDLE PAIR -->
+                <div class="project-row-asymmetric">
+                    <!-- POKEMON EXPLORER (CREATIVE / UI/UX) -->
+                    <article class="project-card project-card--editorial-tall project-card--creative editorial-reveal"
+                        data-reveal="up" data-cursor="project" data-creative="true" style="--reveal-delay: 60ms;">
+                        <div class="project-visual project-visual--pokedex" aria-hidden="true">
+                            <div class="visual-frame">
+                                <svg class="pokedex-svg" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="210" cy="130" r="82" class="dex-outer" />
+                                    <circle cx="210" cy="130" r="56" class="dex-dashed" />
+                                    <line x1="128" y1="130" x2="184" y2="130" class="dex-split" />
+                                    <line x1="236" y1="130" x2="292" y2="130" class="dex-split" />
+                                    <circle cx="210" cy="130" r="24" class="dex-core" />
+                                    <circle cx="210" cy="130" r="10" class="dex-center" />
+                                    <path d="M 32 48 L 32 32 L 48 32" class="dex-bracket" />
+                                    <path d="M 372 32 L 388 32 L 388 48" class="dex-bracket" />
+                                    <path d="M 32 212 L 32 228 L 48 228" class="dex-bracket" />
+                                    <path d="M 372 228 L 388 228 L 388 212" class="dex-bracket" />
+                                    <polygon points="210,70 262,104 248,172 172,172 158,104" class="dex-polygon" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="project-info">
+                            <span class="project-tag" data-creative="true">UI/UX centric</span>
+                            <h3>Pokemon Explorer</h3>
+                            <p>A PokeDex web application focused on immersive styling, modern visual design, and
+                                interactive frontend aesthetics, developed for an assignment given by Pipeline AI</p>
+                            <div class="project-actions">
+                                <a href="https://pokemon-explorer-ss.vercel.app/"
+                                    class="project-link project-link-outline magnetic" target="_blank"
+                                    rel="noopener noreferrer" aria-label="View Pokemon Explorer Project">
+                                    <span>Pokemon Explorer</span>
+                                    <span class="project-link-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- B.E.A.M. (ENGINEERING) -->
+                    <article class="project-card project-card--editorial-compact editorial-reveal"
+                        data-reveal="fade" data-cursor="project" style="--reveal-delay: 140ms;">
+                        <div class="project-visual project-visual--beam" aria-hidden="true">
+                            <div class="visual-frame">
+                                <div class="beam-matrix">
+                                    <div class="beam-row">
+                                        <span class="beam-bar-track"><span class="beam-bar" style="--w: 84%"></span></span>
+                                    </div>
+                                    <div class="beam-row">
+                                        <span class="beam-bar-track"><span class="beam-bar" style="--w: 46%"></span></span>
+                                    </div>
+                                    <div class="beam-row">
+                                        <span class="beam-bar-track"><span class="beam-bar" style="--w: 92%"></span></span>
+                                    </div>
+                                    <div class="beam-row">
+                                        <span class="beam-bar-track"><span class="beam-bar" style="--w: 64%"></span></span>
+                                    </div>
+                                    <div class="beam-row">
+                                        <span class="beam-bar-track"><span class="beam-bar" style="--w: 38%"></span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="project-info">
+                            <h3>B.E.A.M.</h3>
+                            <p>An explainable AI framework that analyzes behavioral and emotional states through online
+                                textual behavior.</p>
+                            <div class="project-actions">
+                                <a href="https://github.com/sushaaanthh/beam" class="project-link magnetic"
+                                    target="_blank" rel="noopener noreferrer" aria-label="View B.E.A.M. Project">
+                                    <span>B.E.A.M.</span>
+                                    <span class="project-link-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <!-- REZOOM AI (WIDE OFFSET SPLIT) -->
+                <article class="project-card project-card--wide editorial-reveal" data-reveal="slide"
+                    data-cursor="project" style="--reveal-delay: 80ms;">
+                    <div class="project-info">
+                        <h3>ReZoom AI</h3>
+                        <p>An AI-powered ATS matcher with smart prioritization and beautiful LaTeX resumes perfectly
+                            tailored for the job role.</p>
+                        <div class="project-actions">
+                            <a href="https://re-zoom-ai.vercel.app/" class="project-link magnetic" target="_blank"
+                                rel="noopener noreferrer" aria-label="View ReZoom AI Project">
+                                <span>ReZoom AI</span>
+                                <span class="project-link-icon" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-external-link"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="project-visual project-visual--rezoom" aria-hidden="true">
+                        <div class="visual-frame">
+                            <div class="latex-sheet">
+                                <div class="latex-header-rule">
+                                    <span class="latex-block-lg"></span>
+                                    <span class="latex-block-sm"></span>
+                                </div>
+                                <div class="latex-section">
+                                    <span class="latex-line w-90"></span>
+                                    <span class="latex-line w-75"></span>
+                                    <span class="latex-line w-85"></span>
+                                </div>
+                                <div class="latex-section">
+                                    <span class="latex-line w-70"></span>
+                                    <span class="latex-line w-60"></span>
+                                </div>
+                                <div class="latex-scanline"></div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- WORK EXPERIENCE -->
+        <section id="experience" class="section section--experience">
+            <div class="section-header editorial-reveal" data-reveal="fade">
+                <h2 class="section-title">Work Experience</h2>
+            </div>
+
+            <div class="exp-timeline" id="expTimeline">
+                <div class="exp-track" aria-hidden="true">
+                    <div class="exp-track-fill" id="expTrackFill"></div>
+                </div>
+
+                <article class="exp-item editorial-reveal" data-reveal="fade" style="--reveal-delay: 0ms;">
+                    <div class="exp-marker" aria-hidden="true"></div>
+                    <div class="exp-date">MAR 2026 — JUNE 2026</div>
+                    <div class="exp-content">
+                        <h3>Web Development Intern</h3>
+                        <h4 class="company">Zaalima Development Pvt Ltd</h4>
+                        <p>Contributed to frontend and full-stack web development projects by building responsive user
+                            interfaces, debugging application issues, and optimizing performance across devices in a
+                            collaborative agile environment.</p>
+                    </div>
+                </article>
+
+                <article class="exp-item exp-item--creative editorial-reveal" data-reveal="fade" data-creative="true" style="--reveal-delay: 80ms;">
+                    <div class="exp-marker" aria-hidden="true"></div>
+                    <div class="exp-date">OCT 2023 — SEP 2025</div>
+                    <div class="exp-content">
+                        <h3>Graphic Design &amp; Video Editing Intern</h3>
+                        <h4 class="company">Ticket Factory</h4>
+                        <p>Collaborated with cross-functional teams to deliver digital campaign assets, manage iterative
+                            revisions, and ensure timely execution of client-facing promotional deliverables.</p>
+                    </div>
+                </article>
+
+                <article class="exp-item exp-item--creative editorial-reveal" data-reveal="fade" data-creative="true" style="--reveal-delay: 160ms;">
+                    <div class="exp-marker" aria-hidden="true"></div>
+                    <div class="exp-date">SEP 2023 — MAR 2024</div>
+                    <div class="exp-content">
+                        <h3>Design Intern</h3>
+                        <h4 class="company">Inovact Social</h4>
+                        <p>Designed promotional creatives and marketing visuals aligned with campaign objectives for
+                            digital and app-based outreach initiatives.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- CONNECT -->
+        <section id="contact" class="section section--contact">
+            <div class="section-header editorial-reveal" data-reveal="fade">
+                <h2 class="section-title">Connect</h2>
+            </div>
+
+            <div class="contact-editorial-wrap">
+                <div class="contact-statement editorial-reveal" data-reveal="up">
+                    <p class="contact-headline">
+                        <span>LET'S MAKE</span>
+                        <span>SOMETHING</span>
+                        <span class="contact-headline-outline">MEANINGFUL.</span>
+                    </p>
+                </div>
+
+                <div class="contact-buttons editorial-reveal" data-reveal="fade" style="--reveal-delay: 100ms;">
+                    <a href="mailto:sushanthsapare@gmail.com" class="btn-large magnetic">
+                        <span class="btn-large-left">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-mail" aria-hidden="true">
+                                <rect width="20" height="16" x="2" y="4" rx="2" />
+                                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                            </svg>
+                            <span class="btn-large-label">Email</span>
+                        </span>
+                        <span class="btn-large-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="https://www.linkedin.com/in/sushanth-sapare-b6806b298/" target="_blank"
+                        rel="noopener noreferrer" class="btn-large magnetic">
+                        <span class="btn-large-left">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-linkedin" aria-hidden="true">
+                                <path
+                                    d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                <rect width="4" height="12" x="2" y="9" />
+                                <circle cx="4" cy="4" r="2" />
+                            </svg>
+                            <span class="btn-large-label">LinkedIn</span>
+                        </span>
+                        <span class="btn-large-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="https://github.com/Sushaaanthh" target="_blank" rel="noopener noreferrer"
+                        class="btn-large magnetic">
+                        <span class="btn-large-left">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-github" aria-hidden="true">
+                                <path
+                                    d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                                <path d="M9 18c-4.51 2-5-2-7-2" />
+                            </svg>
+                            <span class="btn-large-label">GitHub</span>
+                        </span>
+                        <span class="btn-large-arrow" aria-hidden="true">↗</span>
+                    </a>
+
+                    <a href="https://drive.google.com/drive/folders/1_Q6dZFscansGqgw3j662m-KIPEq824l9?usp=sharing"
+                        target="_blank" rel="noopener noreferrer" class="btn-large btn-large--resume magnetic">
+                        <span class="btn-large-left">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"
+                                stroke-linejoin="round" class="lucide lucide-file-text" aria-hidden="true">
+                                <path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" />
+                                <path d="M14 2v4a2 2 0 0 0 2 2h4" />
+                                <path d="M10 9H8" />
+                                <path d="M16 13H8" />
+                                <path d="M16 17H8" />
+                            </svg>
+                            <span class="btn-large-label">View Resume</span>
+                        </span>
+                        <span class="btn-large-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <p class="footer-copy">© 2026 Sushanth Sapare</p>
+        <button type="button" class="footer-back-to-top magnetic" id="backToTopBtn">
+            <span>Back to top</span>
+            <span class="top-arrow" aria-hidden="true">↑</span>
+        </button>
     </footer>
 
-    <script src="https://unpkg.com/aos@next/dist/aos.js" defer></script>
     <script src="script.js" defer></script>
 </body>
 
