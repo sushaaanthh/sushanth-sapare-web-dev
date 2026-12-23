@@ -46,6 +46,10 @@
     --cmyk-magenta: rgba(255, 46, 147, 0.48);
     --cmyk-yellow: rgba(255, 214, 0, 0.36);
     --rgb-blue: rgba(68, 138, 255, 0.46);
+    --rgb-red: rgba(255, 68, 68, 0.42);
+    --hero-chroma-cyan: rgba(0, 212, 255, 0.52);
+    --hero-chroma-magenta: rgba(255, 46, 147, 0.46);
+    --hero-chroma-red: rgba(255, 68, 68, 0.30);
     --creative-glow-1: rgba(0, 212, 255, 0.11);
     --creative-glow-2: rgba(255, 46, 147, 0.09);
     --creative-glow-3: rgba(255, 214, 0, 0.07);
@@ -103,6 +107,10 @@
     --cmyk-magenta: rgba(226, 28, 121, 0.50);
     --cmyk-yellow: rgba(224, 168, 0, 0.44);
     --rgb-blue: rgba(38, 108, 240, 0.48);
+    --rgb-red: rgba(220, 45, 45, 0.42);
+    --hero-chroma-cyan: rgba(0, 168, 224, 0.48);
+    --hero-chroma-magenta: rgba(226, 28, 121, 0.42);
+    --hero-chroma-red: rgba(220, 45, 45, 0.26);
     --creative-glow-1: rgba(0, 174, 239, 0.10);
     --creative-glow-2: rgba(236, 0, 140, 0.08);
     --creative-glow-3: rgba(255, 200, 0, 0.08);
@@ -340,6 +348,7 @@ body.has-pointer .cursor-spotlight {
     align-items: center;
     gap: 0.75rem;
     min-width: 0;
+    overflow: hidden;
 }
 
 .nav-avatar-frame {
@@ -383,6 +392,8 @@ body.has-pointer .cursor-spotlight {
     letter-spacing: 0.02em;
     color: var(--text-primary);
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .nav-right {
@@ -615,6 +626,7 @@ body.has-pointer .cursor-spotlight {
 
 .hero {
     position: relative;
+    isolation: isolate;
     min-height: min(100svh, 940px);
     display: flex;
     align-items: stretch;
@@ -739,7 +751,7 @@ body.has-pointer .cursor-spotlight {
 
 .hero-container {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     width: 100%;
     min-width: 0;
     max-width: var(--container-max);
@@ -770,6 +782,8 @@ body.has-pointer .cursor-spotlight {
 }
 
 .hero-title {
+    display: inline-block;
+    max-width: 100%;
     font-family: var(--font-display);
     font-size: clamp(3.3rem, 13.6vw, 11.5rem);
     line-height: 0.86;
@@ -781,11 +795,12 @@ body.has-pointer .cursor-spotlight {
 .title-line-mask {
     display: block;
     overflow: hidden;
-    padding-bottom: 0.04em;
+    padding: 0.03em 0.05em;
+    margin: -0.03em -0.05em;
 }
 
 .title-line-mask--offset {
-    padding-left: clamp(0rem, 9vw, 9.5rem);
+    padding-left: calc(clamp(0rem, 9vw, 9.5rem) + 0.05em);
 }
 
 .title-line {
@@ -794,7 +809,21 @@ body.has-pointer .cursor-spotlight {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+    filter:
+        drop-shadow(0 0 0 transparent)
+        drop-shadow(0 0 0 transparent)
+        drop-shadow(0 0 0 transparent);
+    transition: filter 420ms var(--ease-editorial);
     will-change: transform, opacity;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .hero-title:hover .title-line {
+        filter:
+            drop-shadow(calc(-2px + var(--hero-dx, 0px) * 0.7) calc(-0.8px + var(--hero-dy, 0px) * 0.7) 0.9px var(--hero-chroma-cyan))
+            drop-shadow(calc(2px - var(--hero-dx, 0px) * 0.7) calc(0.8px - var(--hero-dy, 0px) * 0.7) 0.9px var(--hero-chroma-magenta))
+            drop-shadow(calc(0.4px + var(--hero-dx, 0px) * 0.4) calc(-1.3px - var(--hero-dy, 0px) * 0.4) 2.8px var(--hero-chroma-red));
+    }
 }
 
 @keyframes heroStaggerIn {
@@ -2240,21 +2269,25 @@ html.reveal-armed .editorial-reveal.is-visible {
         padding: 0 0.65rem;
     }
 
-    /* Mobile Hero: Intentional Mobile-First Editorial Composition */
+    /* Mobile Hero: Centre-Aligned Editorial Composition */
     .hero {
         min-height: 100svh;
-        padding: 5.75rem var(--gutter) 2rem;
+        padding: 5.5rem var(--gutter) 2.5rem;
+        align-items: center;
     }
 
     .hero-container {
-        justify-content: flex-start;
-        gap: 0;
-        padding-top: 1.5rem;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 1.25rem;
+        padding-top: 0.5rem;
     }
 
     .hero-pre-header {
+        justify-content: center;
         padding-top: 0;
-        margin-bottom: 0.9rem;
+        margin-bottom: 0;
     }
 
     .hello-text {
@@ -2263,50 +2296,86 @@ html.reveal-armed .editorial-reveal.is-visible {
     }
 
     .hero-headline-wrap {
-        margin: 0 0 1.35rem;
+        width: 100%;
+        margin: 0;
+        display: flex;
+        justify-content: center;
     }
 
     .hero-title {
-        font-size: clamp(3.55rem, 16.8vw, 5.4rem);
+        font-size: clamp(3.35rem, 16vw, 5.4rem);
         line-height: 0.88;
         letter-spacing: 0.025em;
+        margin-inline: auto;
     }
 
     .title-line-mask--offset {
-        padding-left: 0;
+        padding-left: 0.05em;
     }
 
     .hero-footer-row {
-        flex: 1;
+        flex: 0 0 auto;
+        width: 100%;
         flex-direction: column;
-        justify-content: space-between;
-        align-items: flex-start;
-        gap: 2rem;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(2rem, 6vh, 3.5rem);
     }
 
     .subtitle {
-        font-size: clamp(1rem, 4.1vw, 1.15rem);
+        font-size: clamp(0.82rem, 3.55vw, 1.08rem);
         line-height: 1.55;
-        max-width: 24ch;
+        max-width: 36ch;
+        margin-inline: auto;
     }
 
     .hero-scroll-indicator {
-        margin-top: auto;
+        margin-top: 0;
+        flex-direction: column;
+        gap: 0.55rem;
     }
 
-    /* Frame right-hand negative space on mobile without overlapping typography */
+    /* Concentric circles sit cleanly behind centred mobile typography */
+    @keyframes heroCirclesInMobile {
+        from { opacity: 0; }
+        to { opacity: 0.22; }
+    }
+
+    @keyframes heroCirclesInMobileLight {
+        from { opacity: 0; }
+        to { opacity: 0.15; }
+    }
+
     .hero-bg-circles {
-        top: 52%;
+        top: 49%;
+        left: 50%;
+        right: auto;
         bottom: auto;
-        right: -26%;
-        transform: translateY(-50%);
-        width: clamp(300px, 82vw, 410px);
-        height: clamp(300px, 82vw, 410px);
-        opacity: 0.18;
+        transform: translate(-50%, calc(-50% + var(--circles-sy, 0px)));
+        width: clamp(310px, 90vw, 460px);
+        height: clamp(310px, 90vw, 460px);
+        opacity: 0.22;
+        z-index: 1;
+        pointer-events: none;
+        animation: heroCirclesInMobile 950ms var(--ease-editorial) 200ms both;
     }
 
     [data-theme="light"] .hero-bg-circles {
-        opacity: 0.13;
+        opacity: 0.15;
+        animation: heroCirclesInMobileLight 950ms var(--ease-editorial) 200ms both;
+    }
+
+    .hero-bg-circles .ring {
+        stroke-width: 1.55px;
+    }
+
+    .hero-bg-circles .ring-solid {
+        stroke-width: 1.8px;
+    }
+
+    .hero-bg-circles .frame-rect,
+    .hero-bg-circles .frame-axis {
+        stroke-width: 1.5px;
     }
 
     /* Mobile Sections */
@@ -2409,20 +2478,36 @@ html.reveal-armed .editorial-reveal.is-visible {
 
 @media (max-width: 360px) {
     .site-nav {
-        padding: 0.5rem 0.65rem;
+        padding: 0.45rem 0.6rem;
+        gap: 0.4rem;
+    }
+
+    .nav-brand {
+        gap: 0.45rem;
+    }
+
+    .nav-avatar-frame {
+        width: 28px;
+        height: 28px;
     }
 
     .nav-brand-name {
-        font-size: 0.74rem;
-    }
-
-    .mobile-menu-toggle {
-        padding: 0 0.55rem;
         font-size: 0.7rem;
     }
 
+    .theme-toggle {
+        width: 30px;
+        height: 30px;
+    }
+
+    .mobile-menu-toggle {
+        height: 30px;
+        padding: 0 0.5rem;
+        font-size: 0.68rem;
+    }
+
     .hero-title {
-        font-size: clamp(3.15rem, 15.5vw, 3.6rem);
+        font-size: clamp(3rem, 15.2vw, 3.45rem);
     }
 }
 
