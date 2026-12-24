@@ -967,6 +967,7 @@
         if (overlay) overlay.classList.remove('is-skip-ready');
 
         clearIntroClasses();
+        root.classList.add('intro-complete');
         void document.documentElement.offsetHeight;
 
         try {
@@ -1028,7 +1029,7 @@
         state.smoothPX = 0;
         state.smoothPY = 0;
 
-        document.documentElement.classList.remove('intro-revealing', 'intro-handover');
+        document.documentElement.classList.remove('intro-revealing', 'intro-handover', 'intro-complete');
         document.documentElement.classList.add('intro-active');
         overlay.classList.remove('is-skip-ready');
 

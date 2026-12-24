@@ -50,7 +50,8 @@ html.intro-revealing:not(.intro-handover) .hero-title {
 html.intro-pending .hero-title .title-line,
 html.intro-active .hero-title .title-line,
 html.intro-revealing .hero-title .title-line,
-html.intro-handover .hero-title .title-line {
+html.intro-handover .hero-title .title-line,
+html.intro-complete .hero-title .title-line {
     animation: none;
     transform: none;
 }

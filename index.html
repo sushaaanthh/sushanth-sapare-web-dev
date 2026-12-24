@@ -24,7 +24,7 @@
     </noscript>
 
     <link rel="stylesheet" href="style.css?v=20261224g">
-    <link rel="stylesheet" href="intro.css?v=20261224e">
+    <link rel="stylesheet" href="intro.css?v=20261224f">
     <script>
         (function () {
             try {
@@ -33,15 +33,15 @@
                     document.documentElement.classList.add('intro-pending', 'intro-active');
                     setTimeout(function () {
                         if (!window.__ssIntroBooted) {
-                            document.documentElement.classList.remove('intro-pending', 'intro-active', 'intro-revealing');
+                            document.documentElement.classList.remove('intro-pending', 'intro-active', 'intro-revealing', 'intro-handover');
                         }
                     }, 1500);
                     setTimeout(function () {
-                        document.documentElement.classList.remove('intro-pending', 'intro-active', 'intro-revealing');
+                        document.documentElement.classList.remove('intro-pending', 'intro-active', 'intro-revealing', 'intro-handover');
                     }, 16000);
                 }
             } catch (e) {
-                document.documentElement.classList.remove('intro-pending', 'intro-active', 'intro-revealing');
+                document.documentElement.classList.remove('intro-pending', 'intro-active', 'intro-revealing', 'intro-handover');
             }
         })();
     </script>
@@ -611,7 +611,7 @@
     </footer>
 
     <script src="script.js?v=20261223" defer></script>
-    <script src="intro.js?v=20261224e" defer></script>
+    <script src="intro.js?v=20261224f" defer></script>
 </body>
 
 </html>
