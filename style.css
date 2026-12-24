@@ -2452,16 +2452,18 @@ html.reveal-armed .editorial-reveal.is-visible {
     }
 
     .contact-buttons {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
         gap: 0.75rem;
     }
 
     .btn-large {
+        height: 100%;
         padding: 0.95rem 1rem;
     }
 
     .btn-large-label {
-        font-size: 1.4rem;
+        font-size: clamp(1.12rem, 3.8vw, 1.4rem);
     }
 }
 
@@ -2475,7 +2477,31 @@ html.reveal-armed .editorial-reveal.is-visible {
     }
 
     .contact-buttons {
-        grid-template-columns: 1fr;
+        gap: 0.65rem;
+    }
+
+    .btn-large {
+        min-height: 54px;
+        padding: 0.82rem 0.78rem;
+        gap: 0.4rem;
+    }
+
+    .btn-large-left {
+        gap: 0.48rem;
+    }
+
+    .btn-large-left svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .btn-large-label {
+        font-size: clamp(1.06rem, 4.3vw, 1.28rem);
+        letter-spacing: 0.03em;
+    }
+
+    .btn-large-arrow {
+        font-size: 0.82rem;
     }
 
     .site-footer {
@@ -2517,6 +2543,35 @@ html.reveal-armed .editorial-reveal.is-visible {
 
     .hero-title {
         font-size: clamp(3rem, 15.2vw, 3.45rem);
+    }
+
+    .contact-buttons {
+        gap: 0.55rem;
+    }
+
+    .btn-large {
+        min-height: 50px;
+        padding: 0.74rem 0.62rem;
+        gap: 0.3rem;
+    }
+
+    .btn-large-left {
+        gap: 0.38rem;
+        min-width: 0;
+    }
+
+    .btn-large-left svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .btn-large-label {
+        font-size: clamp(0.88rem, 4.2vw, 1.05rem);
+        letter-spacing: 0.025em;
+    }
+
+    .btn-large-arrow {
+        font-size: 0.76rem;
     }
 }
 
