@@ -62,6 +62,37 @@
 
     --container-max: 1280px;
     --gutter: clamp(1.15rem, 4vw, 3.25rem);
+
+    /* Tactile 3D Metallic Silver Button Tokens */
+    --silver-radius: 12px;
+    --silver-radius-sm: 10px;
+    --silver-ink: #111111;
+    --silver-border: rgba(255, 255, 255, 0.56);
+    --silver-border-hover: rgba(255, 255, 255, 0.85);
+    --silver-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.68),
+        0 3px 6px rgba(0, 0, 0, 0.48),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
+        inset 0 3px 6px rgba(255, 255, 255, 0.36),
+        inset 0 -3px 4px rgba(0, 0, 0, 0.52),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.68),
+        inset 1px 0 1px rgba(255, 255, 255, 0.34),
+        inset -1px 0 1px rgba(0, 0, 0, 0.24);
+    --silver-shadow-hover:
+        0 12px 24px rgba(0, 0, 0, 0.78),
+        0 4px 8px rgba(0, 0, 0, 0.54),
+        inset 0 1.5px 0 #FFFFFF,
+        inset 0 3px 7px rgba(255, 255, 255, 0.48),
+        inset 0 -3px 4px rgba(0, 0, 0, 0.54),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.7),
+        inset 1px 0 1px rgba(255, 255, 255, 0.42),
+        inset -1px 0 1px rgba(0, 0, 0, 0.26);
+    --silver-shadow-active:
+        0 2px 5px rgba(0, 0, 0, 0.55),
+        0 1px 2px rgba(0, 0, 0, 0.44),
+        inset 0 2.5px 5px rgba(0, 0, 0, 0.46),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 1.5px rgba(255, 255, 255, 0.28);
 }
 
 [data-theme="light"] {
@@ -113,6 +144,34 @@
     --creative-glow-1: rgba(0, 174, 239, 0.10);
     --creative-glow-2: rgba(236, 0, 140, 0.08);
     --creative-glow-3: rgba(255, 200, 0, 0.08);
+
+    /* Tactile 3D Metallic Silver adapted for light paper contrast */
+    --silver-border: rgba(45, 49, 56, 0.54);
+    --silver-border-hover: rgba(20, 22, 26, 0.78);
+    --silver-shadow:
+        0 8px 18px rgba(0, 0, 0, 0.20),
+        0 2px 5px rgba(0, 0, 0, 0.14),
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+        inset 0 3px 6px rgba(255, 255, 255, 0.46),
+        inset 0 -3px 4px rgba(0, 0, 0, 0.38),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.46),
+        inset 1px 0 1px rgba(255, 255, 255, 0.42),
+        inset -1px 0 1px rgba(0, 0, 0, 0.2);
+    --silver-shadow-hover:
+        0 12px 24px rgba(0, 0, 0, 0.26),
+        0 4px 8px rgba(0, 0, 0, 0.18),
+        inset 0 1.5px 0 #FFFFFF,
+        inset 0 3px 7px rgba(255, 255, 255, 0.56),
+        inset 0 -3px 4px rgba(0, 0, 0, 0.42),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.5),
+        inset 1px 0 1px rgba(255, 255, 255, 0.5),
+        inset -1px 0 1px rgba(0, 0, 0, 0.24);
+    --silver-shadow-active:
+        0 2px 5px rgba(0, 0, 0, 0.20),
+        0 1px 2px rgba(0, 0, 0, 0.14),
+        inset 0 2.5px 5px rgba(0, 0, 0, 0.36),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        inset 0 -1px 1.5px rgba(255, 255, 255, 0.34);
 }
 
 /* ==========================================================================
@@ -161,6 +220,90 @@ button {
 }
 
 :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   REUSABLE 3D METALLIC SILVER BUTTON SYSTEM
+   Brushed aluminium grain, specular upper bevel, soft ambient elevation
+   ========================================================================== */
+
+.btn-silver,
+.nav-cta,
+.theme-toggle,
+.mobile-menu-toggle,
+.project-link,
+.project-link-outline,
+.btn-large,
+.footer-back-to-top,
+.btn-error-home {
+    border-radius: var(--silver-radius);
+    color: var(--silver-ink);
+    border: 1px solid var(--silver-border);
+    background-color: #9EA3AC;
+    background-image:
+        repeating-linear-gradient(108deg, rgba(255, 255, 255, 0.06) 0px, rgba(255, 255, 255, 0.06) 1px, rgba(0, 0, 0, 0.045) 1px, rgba(0, 0, 0, 0.045) 2px),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.04) 48%, rgba(0, 0, 0, 0.22) 100%),
+        linear-gradient(124deg, #7B8089 0%, #B4B9C2 22%, #EFF1F4 42%, #A6ABB4 64%, #727780 86%, #9CA1AA 100%);
+    background-size: 100% 100%;
+    background-position: 0 0;
+    box-shadow: var(--silver-shadow);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    transition:
+        box-shadow 260ms var(--ease-editorial),
+        border-color 240ms ease,
+        filter 240ms ease,
+        translate 260ms var(--ease-editorial),
+        scale 180ms var(--ease-editorial),
+        transform 280ms var(--ease-editorial);
+}
+
+.theme-toggle,
+.mobile-menu-toggle {
+    border-radius: var(--silver-radius-sm);
+}
+
+.btn-silver:hover,
+.nav-cta:hover,
+.theme-toggle:hover,
+.mobile-menu-toggle:hover,
+.project-link:hover,
+.project-link-outline:hover,
+.btn-large:hover,
+.footer-back-to-top:hover,
+.btn-error-home:hover {
+    color: var(--silver-ink);
+    border-color: var(--silver-border-hover);
+    box-shadow: var(--silver-shadow-hover);
+    filter: brightness(1.09) contrast(1.03);
+    translate: 0 -2px;
+}
+
+.btn-silver:active,
+.nav-cta:active,
+.theme-toggle:active,
+.mobile-menu-toggle:active,
+.project-link:active,
+.project-link-outline:active,
+.btn-large:active,
+.footer-back-to-top:active,
+.btn-error-home:active {
+    box-shadow: var(--silver-shadow-active);
+    filter: brightness(0.92);
+    translate: 0 1.5px;
+    scale: 0.988;
+}
+
+.btn-silver:focus-visible,
+.nav-cta:focus-visible,
+.theme-toggle:focus-visible,
+.mobile-menu-toggle:focus-visible,
+.project-link:focus-visible,
+.project-link-outline:focus-visible,
+.btn-large:focus-visible,
+.footer-back-to-top:focus-visible,
+.btn-error-home:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
 }
@@ -443,16 +586,9 @@ body.has-pointer .cursor-spotlight {
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.03em;
-    padding: 0.52rem 1rem;
-    background: var(--accent, #F5F5F5);
-    color: var(--accent-contrast, #080808);
-    border: 1px solid var(--accent, #F5F5F5);
+    padding: 0.52rem 1.05rem;
     opacity: 1;
     visibility: visible;
-    transition:
-        background-color 240ms ease,
-        color 240ms ease,
-        transform 280ms var(--ease-editorial);
 }
 
 .nav-cta-arrow {
@@ -460,17 +596,12 @@ body.has-pointer .cursor-spotlight {
     transition: transform 280ms var(--ease-editorial);
 }
 
-.nav-cta:hover {
-    background: transparent;
-    color: var(--text-primary);
-}
-
 .nav-cta:hover .nav-cta-arrow {
     transform: translate(2px, -2px);
 }
 
 .nav-cta.active {
-    box-shadow: 0 0 0 1px var(--accent);
+    box-shadow: var(--silver-shadow), 0 0 0 2px var(--bg-primary), 0 0 0 3px var(--accent);
 }
 
 .theme-toggle {
@@ -481,18 +612,9 @@ body.has-pointer .cursor-spotlight {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: var(--bg-secondary, #101010);
-    border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.28));
-    color: var(--text-primary, #F5F5F5);
     opacity: 1;
     visibility: visible;
     cursor: pointer;
-    transition: border-color 240ms ease, background-color 240ms ease, transform 240ms var(--ease-editorial);
-}
-
-.theme-toggle:hover {
-    border-color: var(--accent);
-    background: var(--highlight-subtle);
 }
 
 .theme-toggle svg {
@@ -512,22 +634,13 @@ body.has-pointer .cursor-spotlight {
     gap: 0.5rem;
     height: 36px;
     padding: 0 0.75rem;
-    background: var(--bg-secondary, #101010);
-    border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.28));
     font-family: var(--font-body);
     font-size: 0.75rem;
-    font-weight: 500;
+    font-weight: 600;
     letter-spacing: 0.04em;
-    color: var(--text-primary, #F5F5F5);
     opacity: 1;
     visibility: visible;
     cursor: pointer;
-    transition: border-color 220ms ease, background-color 220ms ease;
-}
-
-.mobile-menu-toggle:hover {
-    border-color: var(--accent);
-    background: var(--highlight-subtle);
 }
 
 .menu-toggle-lines {
@@ -1784,37 +1897,13 @@ html.reveal-armed .editorial-reveal.is-visible {
     justify-content: space-between;
     gap: 0.9rem;
     min-height: 44px;
-    padding: 0.68rem 1.15rem;
-    background: var(--accent, #F5F5F5);
-    color: var(--accent-contrast, #080808);
-    border: 1px solid var(--accent, #F5F5F5);
+    padding: 0.68rem 1.25rem;
     font-family: var(--font-body);
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.04em;
     opacity: 1;
     visibility: visible;
-    transition:
-        background-color 240ms ease,
-        color 240ms ease,
-        transform 300ms var(--ease-editorial);
-}
-
-.project-link-outline {
-    background: var(--bg-primary, #080808);
-    color: var(--text-primary, #F5F5F5);
-    border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.28));
-}
-
-.project-link:hover {
-    background: transparent;
-    color: var(--text-primary);
-}
-
-.project-link-outline:hover {
-    background: var(--accent);
-    color: var(--accent-contrast);
-    border-color: var(--accent);
 }
 
 .project-link-icon {
@@ -2027,9 +2116,7 @@ html.reveal-armed .editorial-reveal.is-visible {
 .contact-buttons {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: var(--border);
-    border: 1px solid var(--border);
+    gap: 0.85rem;
 }
 
 .btn-large {
@@ -2041,21 +2128,9 @@ html.reveal-armed .editorial-reveal.is-visible {
     justify-content: space-between;
     gap: 0.85rem;
     min-height: 62px;
-    padding: 1.2rem 1.35rem;
-    background: var(--bg-card, #141414);
-    color: var(--text-primary, #F5F5F5);
-    border: none;
+    padding: 1.15rem 1.35rem;
     opacity: 1;
     visibility: visible;
-    transition:
-        background-color 240ms ease,
-        color 240ms ease,
-        transform 300ms var(--ease-editorial);
-}
-
-.btn-large:hover {
-    background: var(--accent);
-    color: var(--accent-contrast);
 }
 
 .btn-large-left {
@@ -2126,24 +2201,11 @@ html.reveal-armed .editorial-reveal.is-visible {
     gap: 0.5rem;
     font-family: var(--font-body);
     font-size: 0.78rem;
-    font-weight: 500;
-    background: var(--bg-secondary, #101010);
-    color: var(--text-primary, #F5F5F5);
-    padding: 0.5rem 0.9rem;
-    border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.28));
+    font-weight: 600;
+    padding: 0.52rem 1rem;
     opacity: 1;
     visibility: visible;
     cursor: pointer;
-    transition:
-        background-color 240ms ease,
-        color 240ms ease,
-        border-color 240ms ease;
-}
-
-.footer-back-to-top:hover {
-    background: var(--accent);
-    color: var(--accent-contrast);
-    border-color: var(--accent);
 }
 
 .top-arrow {
@@ -2188,19 +2250,10 @@ html.reveal-armed .editorial-reveal.is-visible {
     align-items: center;
     gap: 0.7rem;
     padding: 0.85rem 1.5rem;
-    background: var(--accent);
-    color: var(--accent-contrast);
-    border: 1px solid var(--accent);
     font-family: var(--font-body);
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.04em;
-    transition: background-color 240ms ease, color 240ms ease;
-}
-
-.btn-error-home:hover {
-    background: transparent;
-    color: var(--text-primary);
 }
 
 /* ==========================================================================
@@ -2400,7 +2453,7 @@ html.reveal-armed .editorial-reveal.is-visible {
 
     .contact-buttons {
         grid-template-columns: 1fr 1fr;
-        gap: 1px;
+        gap: 0.75rem;
     }
 
     .btn-large {
