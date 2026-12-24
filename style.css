@@ -55,8 +55,7 @@
     --creative-glow-3: rgba(255, 214, 0, 0.07);
 
     --font-display: 'Bebas Neue', Impact, sans-serif;
-    --font-body: 'Zilla Slab', Georgia, serif;
-    --font-meta: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
     --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
     --ease-standard: cubic-bezier(0.25, 1, 0.5, 1);
@@ -384,7 +383,7 @@ body.has-pointer .cursor-spotlight {
 }
 
 .nav-brand-name {
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.85rem;
     font-weight: 500;
     letter-spacing: 0.02em;
@@ -409,7 +408,7 @@ body.has-pointer .cursor-spotlight {
 
 .nav-link {
     position: relative;
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.78rem;
     font-weight: 500;
     letter-spacing: 0.03em;
@@ -448,7 +447,7 @@ body.has-pointer .cursor-spotlight {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.03em;
@@ -523,7 +522,7 @@ body.has-pointer .cursor-spotlight {
     padding: 0 0.75rem;
     background: var(--bg-secondary, #101010);
     border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.28));
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.04em;
@@ -782,7 +781,7 @@ body.has-pointer .cursor-spotlight {
 }
 
 .hello-text {
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.28em;
@@ -886,18 +885,15 @@ body.has-pointer .cursor-spotlight {
 }
 
 .subtitle {
-    font-family: var(--font-body);
-    font-size: clamp(1rem, 1.55vw, 1.32rem);
-    color: var(--text-secondary);
-    line-height: 1.5;
-    letter-spacing: 0.01em;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 2.05vw, 1.65rem);
+    font-weight: 400;
+    color: var(--text-primary);
+    line-height: 1.25;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     min-width: 0;
     margin-inline: auto;
-}
-
-.subtitle strong {
-    color: var(--text-primary);
-    font-weight: 700;
 }
 
 /* Subtle Creative Word Optical Refraction */
@@ -917,7 +913,7 @@ body.has-pointer .cursor-spotlight {
     flex-direction: column;
     align-items: center;
     gap: 0.55rem;
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.75rem;
     font-weight: 500;
     letter-spacing: 0.08em;
@@ -1011,7 +1007,7 @@ body.has-pointer .cursor-spotlight {
 }
 
 .section--contact .section-title {
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.85rem;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -1202,7 +1198,7 @@ html.reveal-armed .editorial-reveal.is-visible {
 
 .skill-list li {
     position: relative;
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.8rem;
     font-weight: 500;
     letter-spacing: 0.02em;
@@ -1785,7 +1781,7 @@ html.reveal-armed .editorial-reveal.is-visible {
 
 .project-tag {
     align-self: flex-start;
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.7rem;
     font-weight: 500;
     letter-spacing: 0.08em;
@@ -1832,7 +1828,7 @@ html.reveal-armed .editorial-reveal.is-visible {
     background: var(--accent, #F5F5F5);
     color: var(--accent-contrast, #080808);
     border: 1px solid var(--accent, #F5F5F5);
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -1965,7 +1961,7 @@ html.reveal-armed .editorial-reveal.is-visible {
 }
 
 .exp-date {
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.78rem;
     font-weight: 500;
     letter-spacing: 0.08em;
@@ -2003,9 +1999,8 @@ html.reveal-armed .editorial-reveal.is-visible {
 
 .company {
     font-family: var(--font-body);
-    font-size: 1.05rem;
-    font-style: italic;
-    font-weight: 700;
+    font-size: 0.96rem;
+    font-weight: 600;
     color: var(--text-primary);
     margin-bottom: 0.85rem;
 }
@@ -2112,7 +2107,7 @@ html.reveal-armed .editorial-reveal.is-visible {
 }
 
 .btn-large-arrow {
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.95rem;
     transition: transform 300ms var(--ease-editorial);
 }
@@ -2139,7 +2134,7 @@ html.reveal-armed .editorial-reveal.is-visible {
 }
 
 .footer-copy {
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.78rem;
     color: var(--text-secondary);
 }
@@ -2150,7 +2145,7 @@ html.reveal-armed .editorial-reveal.is-visible {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.78rem;
     font-weight: 500;
     background: var(--bg-secondary, #101010);
@@ -2217,7 +2212,7 @@ html.reveal-armed .editorial-reveal.is-visible {
     background: var(--accent);
     color: var(--accent-contrast);
     border: 1px solid var(--accent);
-    font-family: var(--font-meta);
+    font-family: var(--font-body);
     font-size: 0.8rem;
     font-weight: 600;
     letter-spacing: 0.04em;
@@ -2334,9 +2329,10 @@ html.reveal-armed .editorial-reveal.is-visible {
     }
 
     .subtitle {
-        font-size: clamp(0.82rem, 3.55vw, 1.08rem);
-        line-height: 1.55;
-        max-width: 36ch;
+        font-size: clamp(0.84rem, 3.85vw, 1.22rem);
+        line-height: 1.3;
+        letter-spacing: 0.045em;
+        max-width: none;
     }
 
     /* Concentric circles sizing & optical stroke weight on mobile */
