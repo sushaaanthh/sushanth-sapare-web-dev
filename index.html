@@ -8,14 +8,7 @@
     <meta name="description"
         content="Portfolio of Sushanth Sapare — AI Engineer | UI/UX Designer | Developer.">
     <script>
-        (function () {
-            try {
-                var saved = localStorage.getItem('theme');
-                document.documentElement.setAttribute('data-theme', saved === 'light' ? 'light' : 'dark');
-            } catch (e) {
-                document.documentElement.setAttribute('data-theme', 'dark');
-            }
-        })();
+        document.documentElement.setAttribute('data-theme', 'dark');
     </script>
     <link rel="icon"
         href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23080808'/><text x='50' y='74' text-anchor='middle' font-size='64' font-family='Bebas Neue, sans-serif' fill='%23F5F5F5'>SS</text></svg>">
@@ -31,9 +24,36 @@
     </noscript>
 
     <link rel="stylesheet" href="style.css?v=20261223">
+    <link rel="stylesheet" href="intro.css?v=20261224b">
+    <script>
+        (function () {
+            try {
+                var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                if (!reduced) {
+                    document.documentElement.classList.add('intro-pending', 'intro-active');
+                    setTimeout(function () {
+                        if (!window.__ssIntroBooted) {
+                            document.documentElement.classList.remove('intro-pending', 'intro-active', 'intro-revealing');
+                        }
+                    }, 1500);
+                    setTimeout(function () {
+                        document.documentElement.classList.remove('intro-pending', 'intro-active', 'intro-revealing');
+                    }, 16000);
+                }
+            } catch (e) {
+                document.documentElement.classList.remove('intro-pending', 'intro-active', 'intro-revealing');
+            }
+        })();
+    </script>
 </head>
 
 <body>
+    <!-- Dedicated Cinematic Star-Particle Intro -->
+    <div id="cinematic-intro" class="cinematic-intro" aria-hidden="true">
+        <canvas id="introCanvas" class="cinematic-intro__canvas"></canvas>
+        <button type="button" id="introSkipBtn" class="cinematic-intro__skip" aria-label="Skip intro animation">Skip</button>
+    </div>
+
     <!-- Subtle Atmosphere Layers -->
     <div class="atmosphere-grid" aria-hidden="true"></div>
     <div class="atmosphere-grain" aria-hidden="true"></div>
@@ -591,6 +611,7 @@
     </footer>
 
     <script src="script.js?v=20261223" defer></script>
+    <script src="intro.js?v=20261224b" defer></script>
 </body>
 
 </html>
