@@ -13,14 +13,16 @@
     const HAS_FINE_POINTER = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
     // Phase timeline (seconds)
-    const T_P1_END = 1.65;   // Single luminous 8-point star fades in, shimmers & pulses
-    const T_P2_GATHER = 2.90;// Particles gather into SS
-    const T_P2_END = 3.85;   // Brief hold on SS
-    const T_P3_SPREAD = 5.00;// Dispersal into 3D expanding star field
-    const T_P3_END = 5.50;   // Transition curvature begins gathering toward name
-    const T_P4_GATHER = 6.85;// Particles assemble into SUSHANTH SAPARE
-    const T_P4_END = 7.90;   // Climax hold on completed name
-    const T_P5_END = 10.60;  // 2.7s gentle star dissolve + blur-to-sharp reveal complete
+    const T_P1_END = 1.65;      // Single luminous 8-point star fades in, shimmers & pulses
+    const T_P2_GATHER = 2.90;   // Particles gather into SS
+    const T_P2_END = 3.85;      // Brief hold on SS
+    const T_P3_SPREAD = 5.00;   // Dispersal into 3D expanding star field
+    const T_P3_END = 5.50;      // Transition curvature begins gathering toward name
+    const T_P4_GATHER = 6.80;   // Particles assemble into SUSHANTH SAPARE
+    const T_P4_END = 7.55;      // Brief hold on completed SUSHANTH SAPARE before travel
+    const T_P5_LAND = 9.05;     // Particles finish moving/scaling into exact DOM .hero-title
+    const T_P5_HANDOVER = 9.85; // Star particles solidify into real HTML hero heading
+    const T_P5_END = 10.05;     // Clean handoff complete
 
     let state = {
         running: false,
@@ -34,13 +36,15 @@
         bgStars: [],
         targetsSS: [],
         targetsName: [],
-        centerIndexMap: [],
+        targetsHero: [],
         sprites: null,
         pointerX: 0,
         pointerY: 0,
         smoothPX: 0,
         smoothPY: 0,
         revealingStarted: false,
+        handoverStarted: false,
+        handoverTimer: 0,
         finishTimer: 0,
         skipTimer: 0,
         resizeHandler: null,
@@ -50,7 +54,7 @@
 
     function clearIntroClasses() {
         const root = document.documentElement;
-        root.classList.remove('intro-pending', 'intro-active', 'intro-revealing');
+        root.classList.remove('intro-pending', 'intro-active', 'intro-revealing', 'intro-handover');
     }
 
     function shouldAutoPlay() {
@@ -131,6 +135,7 @@
 
     // ----------------------------------------------------------------------
     // Offscreen Text Rasterizer -> Contour-Weighted + Stratified Coordinates
+    // Returns points tagged with `lineIdx` (0 = line 1, 1 = line 2)
     // ----------------------------------------------------------------------
     function sampleTextTargets(lines, maxWidthPx, maxHeightPx, desiredCount, minFontPx, maxFontPx, letterSpacingRatio) {
         const off = document.createElement('canvas');
@@ -145,7 +150,6 @@
         const fontFamily = "'Bebas Neue', Impact, 'Arial Narrow', sans-serif";
         let fontSize = maxFontPx;
 
-        // Measure and fit all lines cleanly inside maxWidthPx / maxHeightPx
         for (let iter = 0; iter < 18; iter++) {
             ctx.font = `400 ${fontSize}px ${fontFamily}`;
             let widest = 0;
@@ -163,15 +167,17 @@
             fontSize = Math.max(minFontPx, Math.floor(fontSize * Math.min(scaleW, scaleH) * 0.96));
         }
 
+        const lineAdvance = fontSize * 1.02;
+        const startY = h / 2 - ((lines.length - 1) * lineAdvance) / 2;
+
+        // First draw all lines together to compute true global centering offset
         ctx.clearRect(0, 0, w, h);
         ctx.fillStyle = '#FFFFFF';
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'left';
         ctx.font = `400 ${fontSize}px ${fontFamily}`;
 
-        const lineAdvance = fontSize * 1.02;
-        const startY = h / 2 - ((lines.length - 1) * lineAdvance) / 2;
-
+        const charPositions = [];
         lines.forEach((line, idx) => {
             const chars = Array.from(line);
             const tracking = fontSize * letterSpacingRatio;
@@ -182,81 +188,231 @@
 
             chars.forEach((ch, cIdx) => {
                 ctx.fillText(ch, cursorX, cy);
+                charPositions.push({ lineIdx: idx, ch, x: cursorX, y: cy });
                 cursorX += charWidths[cIdx] + tracking;
             });
         });
 
-        const img = ctx.getImageData(0, 0, w, h);
-        const data = img.data;
-
-        const edgePts = [];
-        const fillPts = [];
+        const fullImg = ctx.getImageData(0, 0, w, h).data;
         const step = w < 640 ? 2 : 3;
-
         let minX = w, maxX = 0, minY = h, maxY = 0;
-
         for (let y = 1; y < h - 1; y += step) {
             const row = y * w;
             for (let x = 1; x < w - 1; x += step) {
-                const alpha = data[(row + x) * 4 + 3];
-                if (alpha > 110) {
+                if (fullImg[(row + x) * 4 + 3] > 110) {
                     if (x < minX) minX = x;
                     if (x > maxX) maxX = x;
                     if (y < minY) minY = y;
                     if (y > maxY) maxY = y;
+                }
+            }
+        }
+        const cxOffset = state.width / 2 - (minX + maxX) / 2;
+        const cyOffset = state.height / 2 - (minY + maxY) / 2;
 
-                    const leftA = data[(row + x - step) * 4 + 3];
-                    const rightA = data[(row + x + step) * 4 + 3];
-                    const upA = data[((y - step) * w + x) * 4 + 3];
-                    const downA = data[((y + step) * w + x) * 4 + 3];
+        // Sample per line so Line 1 ("SUSHANTH") and Line 2 ("SAPARE") map cleanly 1:1 to DOM lines
+        const perLineCount = lines.map((l) => Math.max(1, Math.round(desiredCount * (l.length / Math.max(1, lines.join('').length)))));
+        const allSelected = [];
+
+        lines.forEach((line, idx) => {
+            ctx.clearRect(0, 0, w, h);
+            charPositions.filter((c) => c.lineIdx === idx).forEach((c) => {
+                ctx.fillText(c.ch, c.x, c.y);
+            });
+            const data = ctx.getImageData(0, 0, w, h).data;
+            const edgePts = [];
+            const fillPts = [];
+            for (let y = 1; y < h - 1; y += step) {
+                const row = y * w;
+                for (let x = 1; x < w - 1; x += step) {
+                    if (data[(row + x) * 4 + 3] > 110) {
+                        const leftA = data[(row + x - step) * 4 + 3];
+                        const rightA = data[(row + x + step) * 4 + 3];
+                        const upA = data[((y - step) * w + x) * 4 + 3];
+                        const downA = data[((y + step) * w + x) * 4 + 3];
+                        const isEdge = leftA < 90 || rightA < 90 || upA < 90 || downA < 90;
+                        const jx = (Math.random() - 0.5) * step * 0.72;
+                        const jy = (Math.random() - 0.5) * step * 0.72;
+                        const pt = { x: x + cxOffset + jx, y: y + cyOffset + jy, isEdge, lineIdx: idx };
+                        if (isEdge) edgePts.push(pt);
+                        else fillPts.push(pt);
+                    }
+                }
+            }
+            shuffle(edgePts);
+            shuffle(fillPts);
+            const countNeeded = perLineCount[idx];
+            const targetEdge = Math.min(edgePts.length, Math.round(countNeeded * 0.58));
+            for (let i = 0; i < targetEdge; i++) allSelected.push(edgePts[i]);
+            const pool = fillPts.concat(edgePts.slice(targetEdge));
+            for (let i = 0; i < countNeeded - targetEdge; i++) {
+                const src = pool[i % Math.max(1, pool.length)];
+                if (!src) break;
+                const wj = i >= pool.length ? (Math.random() - 0.5) * 2.0 : 0;
+                allSelected.push({ x: src.x + wj, y: src.y + wj, isEdge: src.isEdge, lineIdx: idx });
+            }
+        });
+
+        return allSelected;
+    }
+
+    // ----------------------------------------------------------------------
+    // Live DOM Measurement + Exact Character-Box Sampling of .hero-title
+    // Ensures pixel-accurate landing on desktop, tablet, and mobile
+    // ----------------------------------------------------------------------
+    function measureSingleGlyphMask(ch, fontSpec) {
+        const fontSizePx = parseFloat(fontSpec.fontSize) || 72;
+        const size = Math.ceil(fontSizePx * 1.5);
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const g = c.getContext('2d', { willReadFrequently: true });
+        if (!g) return null;
+
+        g.fillStyle = '#FFFFFF';
+        g.font = fontSpec.font;
+        g.textBaseline = 'alphabetic';
+        g.textAlign = 'left';
+        const metrics = g.measureText('H');
+        const fontAscent = metrics.fontBoundingBoxAscent || fontSizePx * 0.72;
+        const fontDescent = metrics.fontBoundingBoxDescent || fontSizePx * 0.28;
+        const baselineY = size * 0.78;
+        g.fillText(ch, size * 0.1, baselineY);
+
+        const data = g.getImageData(0, 0, size, size).data;
+        let minX = size, maxX = 0, minY = size, maxY = 0;
+        for (let y = 0; y < size; y++) {
+            const row = y * size;
+            for (let x = 0; x < size; x++) {
+                if (data[(row + x) * 4 + 3] > 90) {
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
+                }
+            }
+        }
+        if (maxX <= minX || maxY <= minY) return null;
+
+        const step = size < 90 ? 2 : 3;
+        const edgePts = [];
+        const fillPts = [];
+        for (let y = minY; y <= maxY; y += step) {
+            const row = y * size;
+            for (let x = minX; x <= maxX; x += step) {
+                if (data[(row + x) * 4 + 3] > 110) {
+                    const leftA = x - step >= 0 ? data[(row + x - step) * 4 + 3] : 0;
+                    const rightA = x + step < size ? data[(row + x + step) * 4 + 3] : 0;
+                    const upA = y - step >= 0 ? data[((y - step) * size + x) * 4 + 3] : 0;
+                    const downA = y + step < size ? data[((y + step) * size + x) * 4 + 3] : 0;
                     const isEdge = leftA < 90 || rightA < 90 || upA < 90 || downA < 90;
-
-                    const jitterX = (Math.random() - 0.5) * step * 0.75;
-                    const jitterY = (Math.random() - 0.5) * step * 0.75;
-                    const pt = { x: x + jitterX, y: y + jitterY, isEdge };
-
+                    const relX = x - minX;
+                    const relBaselineY = y - baselineY;
+                    const pt = { relX, relBaselineY, isEdge };
                     if (isEdge) edgePts.push(pt);
                     else fillPts.push(pt);
                 }
             }
         }
+        return {
+            inkW: maxX - minX,
+            fontAscent,
+            fontDescent,
+            edgePts,
+            fillPts
+        };
+    }
 
-        if (!edgePts.length && !fillPts.length) return [];
+    function sampleHeroDOMTargets(desiredByLine) {
+        const lineEls = [
+            document.querySelector('.hero-line-1'),
+            document.querySelector('.hero-line-2')
+        ];
+        if (!lineEls[0] || !lineEls[1]) return null;
 
-        // Geometrically re-center sampled points onto live viewport center
-        const cxOffset = state.width / 2 - (minX + maxX) / 2;
-        const cyOffset = state.height / 2 - (minY + maxY) / 2;
+        const glyphCache = {};
+        const resultByLine = [[], []];
 
-        shuffle(edgePts);
-        shuffle(fillPts);
+        lineEls.forEach((el, lineIdx) => {
+            const cs = window.getComputedStyle(el);
+            const maskEl = el.parentElement;
+            const maskRect = maskEl ? maskEl.getBoundingClientRect() : el.getBoundingClientRect();
+            const maskCs = maskEl ? window.getComputedStyle(maskEl) : null;
+            const padTop = maskCs ? parseFloat(maskCs.paddingTop) || 0 : 0;
+            const padBottom = maskCs ? parseFloat(maskCs.paddingBottom) || 0 : 0;
+            const restingTop = maskRect.top + padTop;
+            const restingBottom = maskRect.bottom - padBottom;
+            const restingCenterY = (restingTop + restingBottom) / 2;
 
-        // Favor crisp glyph contours (~58%) + solid interior luminosity (~42%)
-        const targetEdgeCount = Math.min(edgePts.length, Math.round(desiredCount * 0.58));
-        const selected = [];
-        for (let i = 0; i < targetEdgeCount; i++) {
-            const src = edgePts[i];
-            selected.push({
-                x: src.x + cxOffset,
-                y: src.y + cyOffset,
-                isEdge: true
+            const fontSpec = {
+                fontSize: cs.fontSize,
+                font: `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`
+            };
+            const letterSpacing = parseFloat(cs.letterSpacing) || 0;
+            const textNode = el.firstChild;
+            const text = el.textContent.trim();
+
+            // Measure each character's exact rendered DOM horizontal box via Range (invariant to vertical animation)
+            const charBoxes = [];
+            if (textNode && textNode.nodeType === 3) {
+                const range = document.createRange();
+                for (let i = 0; i < text.length; i++) {
+                    range.setStart(textNode, i);
+                    range.setEnd(textNode, i + 1);
+                    const r = range.getBoundingClientRect();
+                    charBoxes.push({ ch: text[i], rect: r });
+                }
+            }
+
+            if (!charBoxes.length) return;
+
+            const lineTotalNeed = desiredByLine[lineIdx];
+            const perChar = Math.max(1, Math.round(lineTotalNeed / charBoxes.length));
+
+            charBoxes.forEach((box) => {
+                if (!glyphCache[box.ch]) {
+                    glyphCache[box.ch] = measureSingleGlyphMask(box.ch, fontSpec);
+                }
+                const g = glyphCache[box.ch];
+                if (!g) return;
+
+                // Map offscreen glyph rectangle directly onto DOM Range + exact CSS font baseline
+                const charAdvanceW = Math.max(1, box.rect.width - letterSpacing);
+                const scaleX = charAdvanceW / Math.max(1, g.inkW);
+                const scaleY = scaleX;
+
+                // True CSS line-box baseline Y: midpoint + (fontAscent - fontDescent) / 2
+                const domBaselineY = restingCenterY + ((g.fontAscent - g.fontDescent) / 2) * scaleY;
+                const targetLeft = box.rect.left;
+
+                const edgeCopy = g.edgePts.slice();
+                const fillCopy = g.fillPts.slice();
+                shuffle(edgeCopy);
+                shuffle(fillCopy);
+
+                const edgeCount = Math.min(edgeCopy.length, Math.round(perChar * 0.60));
+                const combined = edgeCopy.slice(0, edgeCount);
+                const restPool = fillCopy.concat(edgeCopy.slice(edgeCount));
+                for (let i = 0; i < perChar - edgeCount; i++) {
+                    const src = restPool[i % Math.max(1, restPool.length)];
+                    if (!src) break;
+                    combined.push(src);
+                }
+
+                combined.forEach((pt) => {
+                    const jitter = (Math.random() - 0.5) * 1.4;
+                    resultByLine[lineIdx].push({
+                        x: targetLeft + pt.relX * scaleX + jitter,
+                        y: domBaselineY + pt.relBaselineY * scaleY + jitter,
+                        isEdge: pt.isEdge,
+                        lineIdx
+                    });
+                });
             });
-        }
+        });
 
-        const remaining = desiredCount - selected.length;
-        const combinedPool = fillPts.concat(edgePts.slice(targetEdgeCount));
-
-        for (let i = 0; i < remaining; i++) {
-            const src = combinedPool[i % Math.max(1, combinedPool.length)];
-            if (!src) break;
-            const wrapJitter = i >= combinedPool.length ? (Math.random() - 0.5) * 2.2 : 0;
-            selected.push({
-                x: src.x + cxOffset + wrapJitter,
-                y: src.y + cyOffset + wrapJitter,
-                isEdge: src.isEdge
-            });
-        }
-
-        return selected;
+        if (!resultByLine[0].length || !resultByLine[1].length) return null;
+        return resultByLine;
     }
 
     function shuffle(arr) {
@@ -332,18 +488,39 @@
         const cx = w / 2;
         const cy = h / 2;
         ssTargets.sort((a, b) => Math.atan2(a.y - cy, a.x - cx) - Math.atan2(b.y - cy, b.x - cx));
-        nameTargets.sort((a, b) => (a.x - b.x) * 0.45 + (a.y - b.y) * 0.55);
+
+        // Sort Phase 4 targets separately by lineIdx and left-to-right so each line morphs cleanly 1:1 to DOM hero line
+        const nameLine0 = nameTargets.filter((pt) => pt.lineIdx === 0).sort((a, b) => a.x - b.x || a.y - b.y);
+        const nameLine1 = nameTargets.filter((pt) => pt.lineIdx === 1).sort((a, b) => a.x - b.x || a.y - b.y);
+        const orderedName = nameLine0.concat(nameLine1);
+
+        // Measure exact DOM .hero-line-1 & .hero-line-2 character positions for seamless Phase 5 landing
+        const heroByLine = sampleHeroDOMTargets([Math.max(1, nameLine0.length), Math.max(1, nameLine1.length)]);
+        let orderedHero = orderedName;
+        if (heroByLine) {
+            heroByLine[0].sort((a, b) => a.x - b.x || a.y - b.y);
+            heroByLine[1].sort((a, b) => a.x - b.x || a.y - b.y);
+            orderedHero = [];
+            for (let i = 0; i < nameLine0.length; i++) {
+                orderedHero.push(heroByLine[0][i % heroByLine[0].length]);
+            }
+            for (let i = 0; i < nameLine1.length; i++) {
+                orderedHero.push(heroByLine[1][i % heroByLine[1].length]);
+            }
+        }
 
         state.targetsSS = ssTargets;
-        state.targetsName = nameTargets;
+        state.targetsName = orderedName;
+        state.targetsHero = orderedHero;
 
         const maxRadius = Math.hypot(w, h) * 0.62;
         const particles = [];
 
-        for (let i = 0; i < nameCount; i++) {
+        for (let i = 0; i < orderedName.length; i++) {
             const isPrimarySS = i < ssCount;
             const tSS = ssTargets[i % Math.max(1, ssTargets.length)] || { x: cx, y: cy, isEdge: true };
-            const tName = nameTargets[i % Math.max(1, nameTargets.length)] || { x: cx, y: cy, isEdge: true };
+            const tName = orderedName[i] || { x: cx, y: cy, isEdge: true };
+            const tHero = orderedHero[i] || tName;
 
             // Starfield 3D dispersion coordinate around screen space
             const angle = Math.random() * Math.PI * 2;
@@ -373,8 +550,8 @@
                 driftVY: Math.sin(angle) * (12 + Math.random() * 28) * (depth * 0.7),
                 nameX: tName.x,
                 nameY: tName.y,
-                dissolveVX: ((tName.x - cx) / Math.max(w * 0.3, 1)) * (25 + Math.random() * 45) + (Math.random() - 0.5) * 28,
-                dissolveVY: -18 - Math.random() * 42 + ((tName.y - cy) / Math.max(h * 0.3, 1)) * 22,
+                heroX: tHero.x,
+                heroY: tHero.y,
 
                 // Visual characteristics
                 spriteType,
@@ -552,11 +729,10 @@
             state.smoothPY += (state.pointerY - state.smoothPY) * 0.06;
         }
 
-        // Backdrop: pure black during Phases 1-4; gradually turns transparent in Phase 5
-        // so bright dispersing star particles remain vivid over the emerging portfolio
+        // Backdrop fades black -> transparent as particles start morphing toward hero heading
         ctx.clearRect(0, 0, w, h);
         const phase5BgFade = t >= T_P4_END
-            ? 1 - smoothstep(T_P4_END + 0.15, T_P5_END - 0.35, t)
+            ? 1 - smoothstep(T_P4_END + 0.15, T_P5_LAND - 0.10, t)
             : 1;
         if (phase5BgFade > 0.005) {
             ctx.globalCompositeOperation = 'source-over';
@@ -566,9 +742,13 @@
             ctx.globalAlpha = 1;
         }
 
-        // Trigger Phase 5 DOM crossfade at T_P4_END
+        // Trigger Phase 5 surroundings reveal at T_P4_END and heading handover right as particles land
         if (triggerDOMEffects && t >= T_P4_END && !state.revealingStarted) {
             triggerRevealPhase();
+        }
+
+        if (triggerDOMEffects && t >= T_P5_LAND && !state.handoverStarted) {
+            triggerHandoverPhase();
         }
 
         if (triggerDOMEffects && t >= T_P5_END) {
@@ -579,8 +759,8 @@
         // Phase 1 Hero Star
         drawHeroStar(ctx, cx + state.smoothPX * 3, cy + state.smoothPY * 3, t);
 
-        // Ambient 3D Depth Starfield (emerges smoothly during Phase 3, dissolves in Phase 5)
-        const bgFieldAlpha = smoothstep(T_P2_END - 0.15, T_P3_SPREAD, t) * (1 - smoothstep(T_P4_END, T_P5_END - 0.15, t));
+        // Ambient 3D Depth Starfield (emerges during Phase 3, clears cleanly before handover)
+        const bgFieldAlpha = smoothstep(T_P2_END - 0.15, T_P3_SPREAD, t) * (1 - smoothstep(T_P4_END, T_P5_LAND - 0.25, t));
         if (bgFieldAlpha > 0.01) {
             const bgElapsed = Math.max(0, t - (T_P2_END - 0.15));
             ctx.save();
@@ -678,13 +858,26 @@
                     sizeScale = (0.85 + p.fieldZ * 0.42) * (1 - k) + 1.0 * k;
                     alpha = p.brightness * (0.86 + 0.14 * holdCalm);
                 } else {
-                    // PHASE 5: Gently disperse & drift SUSHANTH SAPARE outward across 2.7s as portfolio emerges
-                    const dt = t - T_P4_END;
-                    const easeD = easeOutQuart(dissolveProgress);
-                    x = p.nameX + p.dissolveVX * dt * (0.45 + easeD * 0.55) + Math.sin(t * 1.6 + p.twinklePhase) * 3.5 * easeD;
-                    y = p.nameY + p.dissolveVY * dt * (0.45 + easeD * 0.55);
-                    alpha = p.brightness * (1 - smoothstep(0.08, 0.94, dissolveProgress));
-                    sizeScale = 1 + easeD * 0.28;
+                    // PHASE 5: Particle SUSHANTH SAPARE physically travels, scales, and morphs
+                    // directly into the exact rendered DOM .hero-title coordinates, then melts into it
+                    const morphT = clamp01((t - T_P4_END) / (T_P5_LAND - T_P4_END));
+                    const k = easeInOutCubic(morphT);
+
+                    x = p.nameX + (p.heroX - p.nameX) * k;
+                    y = p.nameY + (p.heroY - p.nameY) * k;
+
+                    // Dampen star drift & parallax smoothly to zero as particles lock onto hero glyphs
+                    const settle = 1 - k;
+                    x += Math.sin(t * 1.7 + p.twinklePhase) * (p.orbitRadius * 0.6) * settle;
+                    y += Math.cos(t * 1.4 + p.twinklePhase) * (p.orbitRadius * 0.6) * settle;
+                    x += state.smoothPX * 2.5 * settle;
+                    y += state.smoothPY * 2.5 * settle;
+
+                    const handoverFade = t >= T_P5_LAND
+                        ? 1 - smoothstep(T_P5_LAND, T_P5_HANDOVER, t)
+                        : 1;
+                    alpha = p.brightness * handoverFade;
+                    sizeScale = (1.0 * (1 - k) + 0.85 * k) * (0.45 + 0.55 * handoverFade);
                 }
 
                 const twinkle = 0.68 + 0.32 * Math.sin(t * p.twinkleSpeed + p.twinklePhase);
@@ -726,19 +919,35 @@
         root.classList.remove('intro-pending', 'intro-active');
         root.classList.add('intro-revealing');
 
+        // Fallback finish ceiling in case frame loop stalls
         clearTimeout(state.finishTimer);
-        state.finishTimer = setTimeout(finishIntro, 2750);
+        state.finishTimer = setTimeout(finishIntro, 3200);
+    }
+
+    function triggerHandoverPhase() {
+        if (state.handoverStarted) return;
+        state.handoverStarted = true;
+
+        const root = document.documentElement;
+        root.classList.remove('intro-pending', 'intro-active');
+        root.classList.add('intro-revealing', 'intro-handover');
+
+        clearTimeout(state.finishTimer);
+        state.finishTimer = setTimeout(finishIntro, 1100);
     }
 
     function skipIntro() {
-        if (!state.running && !document.documentElement.classList.contains('intro-active')) return;
-        if (!state.revealingStarted) {
-            triggerRevealPhase();
-        }
+        const root = document.documentElement;
+        if (!state.running && !root.classList.contains('intro-active') && !root.classList.contains('intro-revealing')) return;
+        triggerRevealPhase();
+        triggerHandoverPhase();
+        clearTimeout(state.finishTimer);
+        state.finishTimer = setTimeout(finishIntro, 820);
     }
 
     function finishIntro() {
-        if (!state.running && !document.documentElement.classList.contains('intro-revealing') && !document.documentElement.classList.contains('intro-active')) {
+        const root = document.documentElement;
+        if (!state.running && !root.classList.contains('intro-revealing') && !root.classList.contains('intro-active') && !root.classList.contains('intro-handover')) {
             return;
         }
         state.running = false;
@@ -746,6 +955,7 @@
             cancelAnimationFrame(state.rafId);
             state.rafId = 0;
         }
+        clearTimeout(state.handoverTimer);
         clearTimeout(state.finishTimer);
         clearTimeout(state.skipTimer);
 
@@ -804,17 +1014,21 @@
 
         // Clean any prior loop
         if (state.rafId) cancelAnimationFrame(state.rafId);
+        clearTimeout(state.handoverTimer);
         clearTimeout(state.finishTimer);
         clearTimeout(state.skipTimer);
 
+        window.scrollTo(0, 0);
+
         state.running = true;
         state.revealingStarted = false;
+        state.handoverStarted = false;
         state.pointerX = 0;
         state.pointerY = 0;
         state.smoothPX = 0;
         state.smoothPY = 0;
 
-        document.documentElement.classList.remove('intro-revealing');
+        document.documentElement.classList.remove('intro-revealing', 'intro-handover');
         document.documentElement.classList.add('intro-active');
         overlay.classList.remove('is-skip-ready');
 
@@ -891,20 +1105,31 @@
             resizeCanvas();
             buildSceneData();
         }
+        const root = document.documentElement;
         if (seconds >= T_P4_END) {
-            const revealRatio = clamp01((seconds - T_P4_END) / (T_P5_END - T_P4_END));
-            const root = document.documentElement;
+            const revealRatio = clamp01((seconds - T_P4_END) / (T_P5_LAND - T_P4_END));
             root.classList.remove('intro-pending', 'intro-active');
             root.classList.add('intro-revealing');
-            const m = document.querySelector('main');
-            const nav = document.querySelector('.site-nav-wrap');
-            [m, nav].forEach((el) => {
-                if (!el) return;
+            const bgSelectors = '.site-nav-wrap, .hero-bg-circles, .hero-pre-header, .hero-footer-row, .section, .site-footer';
+            document.querySelectorAll(bgSelectors).forEach((el) => {
                 el.style.transition = 'none';
-                el.style.opacity = String(revealRatio.toFixed(2));
-                el.style.filter = `blur(${((1 - revealRatio) * 14).toFixed(1)}px)`;
-                el.style.transform = `scale(${(1 + (1 - revealRatio) * 0.022).toFixed(4)})`;
+                el.style.opacity = el.classList.contains('hero-bg-circles')
+                    ? String((revealRatio * 0.22).toFixed(3))
+                    : String(revealRatio.toFixed(2));
+                el.style.filter = `blur(${((1 - revealRatio) * 10).toFixed(1)}px)`;
             });
+            const heroTitle = document.querySelector('.hero-title');
+            if (heroTitle) {
+                heroTitle.style.transition = 'none';
+                if (seconds >= T_P5_LAND) {
+                    root.classList.add('intro-handover');
+                    const handoverRatio = smoothstep(T_P5_LAND, T_P5_HANDOVER, seconds);
+                    heroTitle.style.opacity = String(handoverRatio.toFixed(2));
+                } else {
+                    root.classList.remove('intro-handover');
+                    heroTitle.style.opacity = '0';
+                }
+            }
         }
         drawSceneAtTime(seconds, false);
     };

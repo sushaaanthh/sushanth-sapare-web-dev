@@ -16,30 +16,76 @@ html.intro-active body {
     touch-action: none;
 }
 
-/* Keep underlying portfolio loaded & ready, softly masked until Phase 5 reveal */
-html.intro-pending main,
+/* Keep underlying portfolio loaded at exact 1:1 layout (no scale shift on hero-title) */
 html.intro-pending .site-nav-wrap,
+html.intro-pending .hero-bg-circles,
+html.intro-pending .hero-pre-header,
+html.intro-pending .hero-footer-row,
+html.intro-pending .section--arsenal,
+html.intro-pending .section--projects,
+html.intro-pending .section--experience,
+html.intro-pending .section--contact,
 html.intro-pending .site-footer,
-html.intro-active main,
 html.intro-active .site-nav-wrap,
+html.intro-active .hero-bg-circles,
+html.intro-active .hero-pre-header,
+html.intro-active .hero-footer-row,
+html.intro-active .section--arsenal,
+html.intro-active .section--projects,
+html.intro-active .section--experience,
+html.intro-active .section--contact,
 html.intro-active .site-footer {
     opacity: 0;
-    filter: blur(14px);
-    transform: scale(1.022);
+    filter: blur(10px);
     pointer-events: none;
 }
 
-html.intro-revealing main,
+/* Keep the real HTML hero heading hidden and static at 0,0 until particles arrive */
+html.intro-pending .hero-title,
+html.intro-active .hero-title,
+html.intro-revealing:not(.intro-handover) .hero-title {
+    opacity: 0;
+}
+
+html.intro-pending .hero-title .title-line,
+html.intro-active .hero-title .title-line,
+html.intro-revealing .hero-title .title-line,
+html.intro-handover .hero-title .title-line {
+    animation: none;
+    transform: none;
+}
+
+/* Surroundings (circles, greeting, subtitle, navbar) emerge gently around the morphing name */
 html.intro-revealing .site-nav-wrap,
+html.intro-revealing .hero-bg-circles,
+html.intro-revealing .hero-pre-header,
+html.intro-revealing .hero-footer-row,
+html.intro-revealing .section--arsenal,
+html.intro-revealing .section--projects,
+html.intro-revealing .section--experience,
+html.intro-revealing .section--contact,
 html.intro-revealing .site-footer {
     opacity: 1;
     filter: blur(0px);
-    transform: scale(1);
     pointer-events: auto;
     transition:
-        opacity 2300ms cubic-bezier(0.22, 1, 0.36, 1) 180ms,
-        filter 2450ms cubic-bezier(0.22, 1, 0.36, 1) 180ms,
-        transform 2550ms cubic-bezier(0.22, 1, 0.36, 1) 180ms;
+        opacity 1700ms cubic-bezier(0.22, 1, 0.36, 1) 120ms,
+        filter 1850ms cubic-bezier(0.22, 1, 0.36, 1) 120ms;
+}
+
+/* Subtle fade override for circles opacity defined in style.css */
+html.intro-revealing .hero-bg-circles {
+    opacity: 0.22;
+}
+
+[data-theme="light"] html.intro-revealing .hero-bg-circles {
+    opacity: 0.15;
+}
+
+/* Smoothly solidify real HTML hero heading right as settled star particles fade into glyphs */
+html.intro-handover .hero-title {
+    opacity: 1;
+    transition: opacity 780ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cinematic-intro {
@@ -57,15 +103,16 @@ html.intro-revealing .site-footer {
 
 html.intro-pending .cinematic-intro,
 html.intro-active .cinematic-intro,
-html.intro-revealing .cinematic-intro {
+html.intro-revealing .cinematic-intro,
+html.intro-handover .cinematic-intro {
     display: block;
 }
 
-html.intro-revealing .cinematic-intro {
+html.intro-revealing .cinematic-intro,
+html.intro-handover .cinematic-intro {
     background: transparent;
-    opacity: 0;
+    opacity: 1;
     pointer-events: none;
-    transition: opacity 450ms ease 2150ms;
 }
 
 .cinematic-intro__canvas {
