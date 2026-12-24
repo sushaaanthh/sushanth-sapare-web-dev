@@ -63,6 +63,10 @@
             if (themeToggle) {
                 themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
             }
+            const themeMeta = document.querySelector('meta[name="theme-color"]');
+            if (themeMeta) {
+                themeMeta.setAttribute('content', isDark ? '#080808' : '#F4F3F0');
+            }
         }
 
         if (themeToggle) {
@@ -285,7 +289,6 @@
         window.addEventListener(
             'scroll',
             () => {
-                revealVisibleElements();
                 if (!scrollTicking) {
                     scrollTicking = true;
                     requestAnimationFrame(updateOnScroll);

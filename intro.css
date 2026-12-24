@@ -56,6 +56,10 @@ html.intro-complete .hero-title .title-line {
     transform: none;
 }
 
+html.intro-complete .hero-title .title-line {
+    will-change: auto;
+}
+
 /* Surroundings (circles, greeting, subtitle, navbar) emerge gently around the morphing name */
 html.intro-revealing .site-nav-wrap,
 html.intro-revealing .hero-bg-circles,
