@@ -359,12 +359,6 @@ body.has-pointer .cursor-spotlight {
     justify-content: center;
     overflow: hidden;
     flex-shrink: 0;
-    transition: transform 360ms var(--ease-editorial), border-color 250ms ease;
-}
-
-.nav-brand:hover .nav-avatar-frame {
-    transform: scale(1.06);
-    border-color: var(--accent);
 }
 
 .nav-avatar {
@@ -373,13 +367,11 @@ body.has-pointer .cursor-spotlight {
     border-radius: 50%;
     object-fit: cover;
     display: block;
-    filter: grayscale(100%) contrast(1.06);
-    transition: filter 320ms ease, transform 400ms var(--ease-editorial);
+    transition: transform 360ms var(--ease-editorial);
 }
 
 .nav-brand:hover .nav-avatar {
-    filter: grayscale(15%) contrast(1.02);
-    transform: scale(1.05);
+    transform: scale(1.07);
 }
 
 .nav-brand-name {
@@ -1100,39 +1092,7 @@ html.reveal-armed .editorial-reveal.is-visible {
         background-color 300ms ease;
 }
 
-/* Interrupted four-sided frame: four corner brackets + subtle boundary aligned with grid */
-.skill-card--open {
-    background-color: var(--bg-secondary);
-    border: 1px solid var(--border-subtle);
-    background-image:
-        linear-gradient(var(--border-strong), var(--border-strong)),
-        linear-gradient(var(--border-strong), var(--border-strong)),
-        linear-gradient(var(--border-strong), var(--border-strong)),
-        linear-gradient(var(--border-strong), var(--border-strong)),
-        linear-gradient(var(--border-strong), var(--border-strong)),
-        linear-gradient(var(--border-strong), var(--border-strong)),
-        linear-gradient(var(--border-strong), var(--border-strong)),
-        linear-gradient(var(--border-strong), var(--border-strong));
-    background-position:
-        top left, top left,
-        top right, top right,
-        bottom left, bottom left,
-        bottom right, bottom right;
-    background-size:
-        14px 1px, 1px 14px,
-        14px 1px, 1px 14px,
-        14px 1px, 1px 14px,
-        14px 1px, 1px 14px;
-    background-repeat: no-repeat;
-}
-
-.skill-card--open:hover {
-    border-color: var(--border);
-    box-shadow: var(--shadow-card);
-    transform: translateY(-2px);
-}
-
-.skill-category:not(.skill-card--open)::before {
+.skill-category::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -1144,11 +1104,11 @@ html.reveal-armed .editorial-reveal.is-visible {
     transition: opacity 320ms ease;
 }
 
-.skill-category:not(.skill-card--open):hover::before {
+.skill-category:hover::before {
     opacity: 1;
 }
 
-.skill-category:not(.skill-card--open):hover {
+.skill-category:hover {
     border-color: var(--border-strong);
     transform: translateY(-3px);
     box-shadow: var(--shadow-card);
@@ -2000,6 +1960,7 @@ html.reveal-armed .editorial-reveal.is-visible {
 .company {
     font-family: var(--font-body);
     font-size: 0.96rem;
+    font-style: italic;
     font-weight: 600;
     color: var(--text-primary);
     margin-bottom: 0.85rem;
@@ -2041,8 +2002,26 @@ html.reveal-armed .editorial-reveal.is-visible {
 }
 
 .contact-headline-outline {
+    width: fit-content;
+    max-width: 100%;
     color: transparent;
     -webkit-text-stroke: 1.4px var(--accent);
+    filter:
+        drop-shadow(0 0 0 transparent)
+        drop-shadow(0 0 0 transparent)
+        drop-shadow(0 0 0 transparent)
+        drop-shadow(0 0 0 transparent);
+    transition: filter 420ms var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .contact-headline-outline:hover {
+        filter:
+            drop-shadow(calc(-2px + var(--hero-dx, 0px) * 0.75) calc(-0.8px + var(--hero-dy, 0px) * 0.75) 0.7px var(--cmyk-cyan))
+            drop-shadow(calc(2px - var(--hero-dx, 0px) * 0.75) calc(0.8px - var(--hero-dy, 0px) * 0.75) 0.7px var(--cmyk-magenta))
+            drop-shadow(calc(0.6px + var(--hero-dx, 0px) * 0.4) calc(-1.3px - var(--hero-dy, 0px) * 0.4) 1.5px var(--cmyk-yellow))
+            drop-shadow(calc(-0.5px + var(--hero-dx, 0px) * 0.3) calc(1.2px - var(--hero-dy, 0px) * 0.3) 4px var(--rgb-red));
+    }
 }
 
 .contact-buttons {

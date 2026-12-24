@@ -451,28 +451,27 @@
             { passive: true }
         );
 
-        // Subtle pointer-reactive chromatic light offset on hero name
-        const heroTitle = document.querySelector('.hero-title');
-        if (heroTitle) {
-            heroTitle.addEventListener(
+        // Subtle pointer-reactive chromatic light offset on hero name & "MEANINGFUL."
+        document.querySelectorAll('.hero-title, .contact-headline-outline').forEach((el) => {
+            el.addEventListener(
                 'mousemove',
                 (e) => {
-                    const rect = heroTitle.getBoundingClientRect();
+                    const rect = el.getBoundingClientRect();
                     const nx = ((e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5) * 2;
                     const ny = ((e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5) * 2;
                     const clampedX = Math.max(-1.2, Math.min(1.2, nx * 1.1));
                     const clampedY = Math.max(-0.8, Math.min(0.8, ny * 0.7));
-                    heroTitle.style.setProperty('--hero-dx', `${clampedX.toFixed(2)}px`);
-                    heroTitle.style.setProperty('--hero-dy', `${clampedY.toFixed(2)}px`);
+                    el.style.setProperty('--hero-dx', `${clampedX.toFixed(2)}px`);
+                    el.style.setProperty('--hero-dy', `${clampedY.toFixed(2)}px`);
                 },
                 { passive: true }
             );
 
-            heroTitle.addEventListener('mouseleave', () => {
-                heroTitle.style.setProperty('--hero-dx', '0px');
-                heroTitle.style.setProperty('--hero-dy', '0px');
+            el.addEventListener('mouseleave', () => {
+                el.style.setProperty('--hero-dx', '0px');
+                el.style.setProperty('--hero-dy', '0px');
             });
-        }
+        });
 
         // Pointer-tracked sheen & selective RGB/CMYK light on cards
         document.querySelectorAll('.skill-category, .project-card--creative').forEach((card) => {
