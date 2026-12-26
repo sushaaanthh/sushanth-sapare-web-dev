@@ -1080,7 +1080,7 @@
             }
 
             const fontStylesheet = Array.from(document.querySelectorAll('link[rel="stylesheet"], link[as="style"]'))
-                .find((link) => /fonts\\.googleapis\\.com\\/css2?\\?.*family=.*Bebas/i.test(link.href));
+                .find((link) => link.href.includes('fonts.googleapis.com') && /Bebas/i.test(link.href));
 
             const stylesheetReady = fontStylesheet
                 ? new Promise((resolve, reject) => {
