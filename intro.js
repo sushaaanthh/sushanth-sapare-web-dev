@@ -1067,16 +1067,80 @@
             skipBtn.addEventListener('click', skipIntro);
         }
 
-        // Wait briefly for Bebas Neue font if loading, with safe 450ms ceiling so intro starts promptly
-        const fontReady = (document.fonts && document.fonts.ready)
-            ? Promise.race([
-                document.fonts.load('400 72px "Bebas Neue"').catch(() => {}),
-                new Promise((resolve) => setTimeout(resolve, 450))
-            ])
-            : Promise.resolve();
+        // Do not rasterise particle text until the real display font is ready.
+        // The previous 450ms race allowed first-visit/slow-network loads to use a
+        // fallback font, permanently baking the wrong glyph shapes into particles.
+        const DISPLAY_FONT = 'Bebas Neue';
+        const DISPLAY_FONT_SPEC = '400 72px "Bebas Neue"';
+        const FONT_LOAD_TIMEOUT_MS = 8000;
 
-        fontReady.then(() => {
+        function waitForDisplayFont() {
+            if (!document.fonts || typeof document.fonts.load !== 'function') {
+                return Promise.reject(new Error('Font Loading API is unavailable'));
+            }
+
+            const fontStylesheet = Array.from(document.querySelectorAll('link[rel="stylesheet"], link[as="style"]'))
+                .find((link) => /fonts\\.googleapis\\.com\\/css2?\\?.*family=.*Bebas/i.test(link.href));
+
+            const stylesheetReady = fontStylesheet
+                ? new Promise((resolve, reject) => {
+                    if (fontStylesheet.sheet) {
+                        resolve();
+                        return;
+                    }
+                    const onLoad = () => {
+                        cleanup();
+                        resolve();
+                    };
+                    const onError = () => {
+                        cleanup();
+                        reject(new Error('Display font stylesheet failed to load'));
+                    };
+                    const cleanup = () => {
+                        fontStylesheet.removeEventListener('load', onLoad);
+                        fontStylesheet.removeEventListener('error', onError);
+                    };
+                    fontStylesheet.addEventListener('load', onLoad, { once: true });
+                    fontStylesheet.addEventListener('error', onError, { once: true });
+                })
+                : Promise.resolve();
+
+            const fontReady = stylesheetReady.then(() => document.fonts.load(DISPLAY_FONT_SPEC, 'SUSHANTH SAPARE SS'))
+                .then((loadedFaces) => {
+                    const isLoaded = loadedFaces.some((face) => face.family.replace(/["']/g, '').trim() === DISPLAY_FONT)
+                        || document.fonts.check(DISPLAY_FONT_SPEC, 'SUSHANTH SAPARE SS');
+
+                    if (!isLoaded) {
+                        throw new Error('Bebas Neue did not become available for particle rasterisation');
+                    }
+
+                    return document.fonts.ready;
+                }).then(() => {
+                    if (!document.fonts.check(DISPLAY_FONT_SPEC, 'SUSHANTH SAPARE SS')) {
+                        throw new Error('Bebas Neue failed its final font readiness check');
+                    }
+                });
+
+            return Promise.race([
+                fontReady,
+                new Promise((_, reject) => {
+                    setTimeout(() => reject(new Error('Timed out loading Bebas Neue')), FONT_LOAD_TIMEOUT_MS);
+                })
+            ]);
+        }
+
+        waitForDisplayFont().then(() => {
             if (!state.running) return;
+
+            // Force a fresh canvas font selection after the face has loaded.
+            // All SS/name target masks are generated only below this point.
+            const fontProbe = document.createElement('canvas').getContext('2d');
+            if (!fontProbe) throw new Error('Canvas text measurement is unavailable');
+            fontProbe.font = DISPLAY_FONT_SPEC;
+            if (!document.fonts.check(DISPLAY_FONT_SPEC, 'SUSHANTH SAPARE SS')) {
+                throw new Error('Display font became unavailable before particle generation');
+            }
+
             buildSceneData();
             state.startTime = performance.now();
             state.skipTimer = setTimeout(() => {
@@ -1085,7 +1149,8 @@
                 }
             }, 1300);
             state.rafId = requestAnimationFrame(renderFrame);
-        }).catch(() => {
+        }).catch((error) => {
+            console.warn('[Portfolio intro] Display font unavailable; skipping particle intro safely.', error);
             finishIntro();
         });
     }
